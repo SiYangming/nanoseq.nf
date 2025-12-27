@@ -1,7 +1,7 @@
 process GET_TEST_DATA {
     label "process_single"
 
-    container "docker.io/yuukiiwa/git:latest"
+    container "docker.1ms.run/yuukiiwa/git:latest"
 
     output:
     path "test-datasets/fast5/$barcoded/*"        , emit: ch_input_fast5s_path

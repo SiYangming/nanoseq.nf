@@ -4,7 +4,7 @@ process M6ANET_INFERENCE {
     label 'process_medium'
 
 //  conda     (params.enable_conda ? "bioconda::nanopolish==0.13.2" : null) // need to get xpore onto conda
-    container "docker.io/yuukiiwa/m6anet:1.0"
+    container "docker.1ms.run/yuukiiwa/m6anet:1.0"
 
     input:
     tuple val(meta), path(input_dir)

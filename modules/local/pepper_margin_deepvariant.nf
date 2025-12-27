@@ -3,9 +3,9 @@ process PEPPER_MARGIN_DEEPVARIANT {
     label 'process_high'
 
     if (params.deepvariant_gpu) {
-        container 'docker.io/kishwars/pepper_deepvariant:r0.8-gpu'
+        container 'docker.1ms.run/kishwars/pepper_deepvariant:r0.8-gpu'
     } else {
-        container 'docker.io/kishwars/pepper_deepvariant:r0.8'
+        container 'docker.1ms.run/kishwars/pepper_deepvariant:r0.8'
     }
 
     input:
