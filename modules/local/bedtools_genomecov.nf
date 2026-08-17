@@ -18,7 +18,6 @@ process BEDTOOLS_GENOMECOV {
     task.ext.when == null || task.ext.when
 
     script:
-    split = (params.protocol == 'DNA' || is_transcripts) ? "" : "-split"
     """
     bedtools \\
         genomecov \\

@@ -17,13 +17,12 @@ workflow STRUCTURAL_VARIANT_CALLING {
     take:
     ch_view_sortbam
     ch_fasta
-    ch_fai
+    _ch_fai
 
     main:
-    ch_sv_calls_vcf     = Channel.empty()
-    ch_sv_calls_vcf_tbi = Channel.empty()
+    ch_sv_calls_vcf     = channel.empty()
 
-    ch_versions         = Channel.empty()
+    ch_versions         = channel.empty()
 
     /*
      * Call structural variants with sniffles
@@ -74,7 +73,7 @@ workflow STRUCTURAL_VARIANT_CALLING {
     }
 
     emit:
-    ch_sv_calls_vcf
-    ch_sv_calls_vcf_tbi
-    ch_versions
+    ch_sv_calls_vcf = ch_sv_calls_vcf
+    ch_sv_calls_tbi = ch_sv_calls_tbi
+    ch_versions     = ch_versions
 }

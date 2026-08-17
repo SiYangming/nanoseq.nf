@@ -25,7 +25,7 @@ workflow BEDTOOLS_UCSC_BIGWIG {
     bedgraphtobigwig_version = UCSC_BEDGRAPHTOBIGWIG.out.versions
 
     emit:
-    ch_bigwig
-    bedtools_version
-    bedgraphtobigwig_version
+    ch_bigwig                = ch_bigwig
+    bedtools_version         = bedtools_version
+    bedgraphtobigwig_version = bedgraphtobigwig_version
 }

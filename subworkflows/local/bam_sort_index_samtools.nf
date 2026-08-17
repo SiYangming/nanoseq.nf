@@ -23,7 +23,7 @@ workflow BAM_SORT_INDEX_SAMTOOLS {
         SAMTOOLS_SORT_INDEX ( SAMTOOLS_VIEW_BAM.out.bam )
         ch_sam
             .join( SAMTOOLS_SORT_INDEX.out.bam_bai )
-            .map { it -> [ it[0], it[1], it[2], it[4], it[5] ] }
+            .map { row -> [ row[0], row[1], row[2], row[4], row[5] ] }
             .set { sortbam }
         BAM_STATS_SAMTOOLS ( SAMTOOLS_SORT_INDEX.out.bam_bai, ch_fasta )
     } else {
@@ -32,7 +32,7 @@ workflow BAM_SORT_INDEX_SAMTOOLS {
         ch_sam
             .join( SAMTOOLS_SORT.out.bam )
             .join( SAMTOOLS_INDEX.out.bai )
-            .map { it -> [ it[0], it[1], it[2], it[4], it[5] ] }
+            .map { row -> [ row[0], row[1], row[2], row[4], row[5] ] }
             .set { sortbam }
         BAM_STATS_SAMTOOLS ( SAMTOOLS_SORT.out.bam.join(SAMTOOLS_INDEX.out.bai, by: [0]), ch_fasta )
     }
@@ -43,12 +43,12 @@ workflow BAM_SORT_INDEX_SAMTOOLS {
     BAM_STATS_SAMTOOLS.out.stats
         .join ( BAM_STATS_SAMTOOLS.out.idxstats )
         .join ( BAM_STATS_SAMTOOLS.out.flagstat )
-        .map  { it -> [ it[1], it[2], it[3] ] }
+        .map  { row -> [ row[1], row[2], row[3] ] }
         .set  { sortbam_stats_multiqc }
     samtools_versions = BAM_STATS_SAMTOOLS.out.versions
 
     emit:
-    sortbam
-    sortbam_stats_multiqc
-    samtools_versions
+    sortbam            = sortbam
+    sortbam_stats_multiqc = sortbam_stats_multiqc
+    samtools_versions  = samtools_versions
 }

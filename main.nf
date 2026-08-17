@@ -18,8 +18,6 @@ nextflow.enable.dsl = 2
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-WorkflowMain.initialise(workflow, params, log)
-
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     NAMED WORKFLOW FOR PIPELINE
@@ -32,6 +30,8 @@ include { NANOSEQ } from './workflows/nanoseq'
 // WORKFLOW: Run main nf-core/nanoseq analysis pipeline
 //
 workflow NFCORE_NANOSEQ {
+    WorkflowMain.initialise(workflow, params, log)
+
     NANOSEQ ()
 }
 

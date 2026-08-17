@@ -13,17 +13,17 @@ workflow QCFASTQ_NANOPLOT_FASTQC {
 
     main:
     ch_fastq
-        .map { ch -> [ ch[0], ch[1] ] }
+        .map { row -> [ row[0], row[1] ] }
         .set { ch_fastq }
 
     /*
      * FastQ QC using NanoPlot
      */
-    nanoplot_png     = Channel.empty()
-    nanoplot_html    = Channel.empty()
-    nanoplot_txt     = Channel.empty()
-    nanoplot_log     = Channel.empty()
-    nanoplot_version = Channel.empty()
+    nanoplot_png     = channel.empty()
+    nanoplot_html    = channel.empty()
+    nanoplot_txt     = channel.empty()
+    nanoplot_log     = channel.empty()
+    nanoplot_version = channel.empty()
     if (!skip_nanoplot){
         NANOPLOT ( ch_fastq )
         //nanoplot_png     = NANOPLOT.out.png
@@ -36,33 +36,33 @@ workflow QCFASTQ_NANOPLOT_FASTQC {
     /*
      * FastQ QC using FASTQC
      */
-    fastqc_zip     = Channel.empty()
-    fastqc_html    = Channel.empty()
-    fastqc_multiqc = Channel.empty()
-    fastqc_version = Channel.empty()
+    fastqc_zip     = channel.empty()
+    fastqc_html    = channel.empty()
+    fastqc_multiqc = channel.empty()
+    fastqc_version = channel.empty()
     if (!skip_fastqc){
         FASTQC ( ch_fastq )
         fastqc_zip     = FASTQC.out.zip
         fastqc_html    = FASTQC.out.html
         fastqc_zip
-            .map { it -> [ it[1] ] }
+            .map { row -> [ row[1] ] }
             .set { fastqc_zip_only }
         fastqc_html
-            .map { it -> [ it[1] ] }
+            .map { row -> [ row[1] ] }
             .set { fastqc_html_only }
         fastqc_multiqc = fastqc_multiqc.mix( fastqc_zip_only, fastqc_html_only )
 //       fastqc_version = FASTQC.out.versions
     }
 
     emit:
-    nanoplot_png
-    nanoplot_html
-    nanoplot_txt
-    nanoplot_log
-    nanoplot_version
+    nanoplot_png     = nanoplot_png
+    nanoplot_html    = nanoplot_html
+    nanoplot_txt     = nanoplot_txt
+    nanoplot_log     = nanoplot_log
+    nanoplot_version = nanoplot_version
 
-    fastqc_zip
-    fastqc_html
-    fastqc_version
-    fastqc_multiqc
+    fastqc_zip     = fastqc_zip
+    fastqc_html    = fastqc_html
+    fastqc_version = fastqc_version
+    fastqc_multiqc = fastqc_multiqc
 }

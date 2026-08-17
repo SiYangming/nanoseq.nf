@@ -13,8 +13,8 @@ workflow PREPARE_GENOME {
     main:
     // Get unique list of all fasta files
     ch_fastq
-        .filter { it[2] }
-        .map { it -> [ it[2], it[5].toString() ] }  // [ fasta, annotation_str ]
+        .filter { row -> row[2] }
+        .map { row -> [ row[2], row[5].toString() ] }  // [ fasta, annotation_str ]
         .unique()
         .set { ch_fastq_sizes }
 
@@ -27,8 +27,8 @@ workflow PREPARE_GENOME {
 
     // Get unique list of all gtf files
     ch_fastq
-        .filter { it[3] }
-        .map { it -> [ it[3], it[5] ] }  // [ gtf, annotation_str ]
+        .filter { row -> row[3] }
+        .map { row -> [ row[3], row[5] ] }  // [ gtf, annotation_str ]
         .unique()
         .set { ch_fastq_gtf }
 
@@ -41,11 +41,11 @@ workflow PREPARE_GENOME {
 
     ch_chrom_sizes
         .join(ch_gtf_bed, by: 1, remainder:true)
-        .map { it -> [ it[1], it[2], it[0] ] }
-        .cross(ch_fastq) { it -> it[-1] }
+        .map { row -> [ row[1], row[2], row[0] ] }
+        .cross(ch_fastq) { row -> row[-1] }
         .flatten()
         .collate(9)
-        .map { it -> [ it[5], it[0], it[6], it[1], it[7], it[8] ]} // [ fasta, sizes, gtf, bed, is_transcripts, annotation_str ]
+        .map { row -> [ row[5], row[0], row[6], row[1], row[7], row[8] ]} // [ fasta, sizes, gtf, bed, is_transcripts, annotation_str ]
         .unique()
         .set { ch_fasta_index }
 
@@ -53,8 +53,8 @@ workflow PREPARE_GENOME {
      * Convert GTF to BED12
      */
     ch_fastq
-        .filter { it[2] }
-        .map { it -> [ it[0], it[2] ] }  // [ gtf, annotation_str ]
+        .filter { row -> row[2] }
+        .map { row -> [ row[0], row[2] ] }  // [ gtf, annotation_str ]
         .unique()
         .set { ch_fasta }
 
@@ -62,10 +62,10 @@ workflow PREPARE_GENOME {
     ch_fai = SAMTOOLS_FAIDX.out.fai
 
     emit:
-    ch_fasta
-    ch_fai
-    ch_fasta_index
-    ch_gtf_bed
-    samtools_version
-    gtf2bed_version
+    ch_fasta       = ch_fasta
+    ch_fai         = ch_fai
+    ch_fasta_index = ch_fasta_index
+    ch_gtf_bed     = ch_gtf_bed
+    samtools_version = samtools_version
+    gtf2bed_version  = gtf2bed_version
 }

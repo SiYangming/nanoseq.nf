@@ -26,8 +26,8 @@ workflow DIFFERENTIAL_DESEQ2_DEXSEQ {
     dexseq_version = DEXSEQ.out.versions
 
     emit:
-    ch_deseq2_txt
-    ch_dexseq_txt
-    deseq2_version
-    dexseq_version
+    ch_deseq2_txt  = ch_deseq2_txt
+    ch_dexseq_txt  = ch_dexseq_txt
+    deseq2_version = deseq2_version
+    dexseq_version = dexseq_version
 }

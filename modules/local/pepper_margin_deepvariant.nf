@@ -2,11 +2,9 @@ process PEPPER_MARGIN_DEEPVARIANT {
     tag "$meta.id"
     label 'process_high'
 
-    if (params.deepvariant_gpu) {
-        container 'docker.1ms.run/kishwars/pepper_deepvariant:r0.8-gpu'
-    } else {
-        container 'docker.1ms.run/kishwars/pepper_deepvariant:r0.8'
-    }
+    container params.deepvariant_gpu ?
+        'docker.1ms.run/kishwars/pepper_deepvariant:r0.8-gpu' :
+        'docker.1ms.run/kishwars/pepper_deepvariant:r0.8'
 
     input:
     tuple val(meta), path(sizes), val(is_transcripts), path(input), path(index)

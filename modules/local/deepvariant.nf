@@ -4,11 +4,6 @@ process DEEPVARIANT {
 
     container "google/deepvariant:1.4.0"
 
-    // Exit if running this module with -profile conda / -profile mamba
-    if (workflow.profile.tokenize(',').intersect(['conda', 'mamba']).size() >= 1) {
-        exit 1, "DEEPVARIANT module does not support Conda. Please use Docker / Singularity / Podman instead."
-    }
-
     input:
     tuple val(meta), path(sizes), val(is_transcripts), path(input), path(index)
     path(fasta)
@@ -23,6 +18,10 @@ process DEEPVARIANT {
     task.ext.when == null || task.ext.when
 
     script:
+    // Exit if running this module with -profile conda / -profile mamba
+    if (workflow.profile.tokenize(',').intersect(['conda', 'mamba']).size() >= 1) {
+        error "DEEPVARIANT module does not support Conda. Please use Docker / Singularity / Podman instead."
+    }
     def args    = task.ext.args ?: ''
     prefix      = task.ext.prefix ?: "${meta.id}"
     //def regions = intervals ? "--regions ${intervals}" : ""

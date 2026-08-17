@@ -19,10 +19,10 @@ workflow ALIGN_GRAPHMAP2 {
     graphmap2_version = GRAPHMAP2_INDEX.out.versions
 
     ch_index
-        .cross(ch_fastq) { it -> it[-1] }
+        .cross(ch_fastq) { row -> row[-1] }
         .flatten()
         .collate(12) // [fasta, fasta sizes, gtf, bed, fasta_index, annotation_string, meta, fastq, fasta, gtf, is_transcript, fasta_gtf_string]
-        .map { it -> [ it[6], it[7], it[0], it[1], it[2], it[3], it[10], it[4] ] } // [ sample, fastq, fasta, sizes, gtf, bed, is_transcripts, index ]
+        .map { row -> [ row[6], row[7], row[0], row[1], row[2], row[3], row[10], row[4] ] } // [ sample, fastq, fasta, sizes, gtf, bed, is_transcripts, index ]
         .set { ch_index }
 
     /*
@@ -33,7 +33,7 @@ workflow ALIGN_GRAPHMAP2 {
     ch_align_sam = GRAPHMAP2_ALIGN.out.align_sam
 
     emit:
-    ch_index
-    graphmap2_version
-    ch_align_sam
+    ch_index         = ch_index
+    graphmap2_version = graphmap2_version
+    ch_align_sam     = ch_align_sam
 }

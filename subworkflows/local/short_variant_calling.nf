@@ -18,11 +18,11 @@ workflow SHORT_VARIANT_CALLING {
     ch_fai
 
     main:
-    ch_short_calls_vcf              = Channel.empty()
-    ch_short_calls_vcf_tbi          = Channel.empty()
-    ch_short_calls_gvcf             = Channel.empty()
-    ch_short_calls_gvcf_tbi         = Channel.empty()
-    ch_versions                     = Channel.empty()
+    ch_short_calls_vcf              = channel.empty()
+    ch_short_calls_vcf_tbi          = channel.empty()
+    ch_short_calls_gvcf             = channel.empty()
+    ch_short_calls_gvcf_tbi         = channel.empty()
+    ch_versions                     = channel.empty()
 
     /*
      * Call short variants
@@ -33,21 +33,21 @@ workflow SHORT_VARIANT_CALLING {
          * Call short variants with medaka
          */
         MEDAKA_VARIANT( ch_view_sortbam, ch_fasta )
-        ch_versions = ch_versions.mix(medaka_version = MEDAKA_VARIANT.out.versions)
+        ch_versions = ch_versions.mix(MEDAKA_VARIANT.out.versions)
 
         /*
          * Zip medaka vcf
          */
         MEDAKA_BGZIP_VCF( MEDAKA_VARIANT.out.vcf )
         ch_short_calls_vcf  = MEDAKA_BGZIP_VCF.out.output
-        ch_versions = ch_versions.mix(bgzip_version = MEDAKA_BGZIP_VCF.out.versions)
+        ch_versions = ch_versions.mix(MEDAKA_BGZIP_VCF.out.versions)
 
         /*
          * Index medaka vcf.gz
          */
         MEDAKA_TABIX_VCF( ch_short_calls_vcf )
         ch_short_calls_vcf_tbi  = MEDAKA_TABIX_VCF.out.tbi
-        ch_versions = ch_versions.mix(tabix_version = MEDAKA_TABIX_VCF.out.versions)
+        ch_versions = ch_versions.mix(MEDAKA_TABIX_VCF.out.versions)
 
     } else if (params.variant_caller == 'deepvariant') {
 

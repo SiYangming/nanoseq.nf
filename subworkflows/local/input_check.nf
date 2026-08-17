@@ -14,14 +14,12 @@ workflow INPUT_CHECK {
      * Check samplesheet is valid
      */
     SAMPLESHEET_CHECK ( samplesheet, input_path )
-        .csv
-        .splitCsv ( header:true, sep:',' )
-        .map { get_sample_info(it, params.genomes) }
-        .map { it -> [ it[0], it[2], it[3], it[4], it[5], it[6], it[1] , it[7] ] }
-        .set { ch_sample }
 
     emit:
-    ch_sample // [ sample, barcode, fasta, gtf, is_transcripts, annotation_str ]
+    SAMPLESHEET_CHECK.out.csv
+        .splitCsv ( header:true, sep:',' )
+        .map { row -> get_sample_info(row, params.genomes) }
+        .map { row -> [ row[0], row[2], row[3], row[4], row[5], row[6], row[1] , row[7] ] } // [ sample, barcode, fasta, gtf, is_transcripts, annotation_str ]
 }
 
 // Function to resolve fasta and gtf file if using iGenomes
@@ -43,8 +41,8 @@ def get_sample_info(LinkedHashMap sample, LinkedHashMap genomeMap) {
     }
 
     // Check if input file and gtf file exists
-    input_file = sample.input_file ? file(sample.input_file, checkIfExists: true) : null
-    gtf        = sample.gtf        ? file(sample.gtf, checkIfExists: true)        : gtf
+    def input_file = sample.input_file ? file(sample.input_file, checkIfExists: true) : null
+    gtf            = sample.gtf        ? file(sample.gtf, checkIfExists: true)        : gtf
 
     return [ meta, input_file, sample.barcode, fasta, gtf, sample.is_transcripts.toBoolean(), fasta.toString()+';'+gtf.toString(), sample.nanopolish_fast5 ]
 }

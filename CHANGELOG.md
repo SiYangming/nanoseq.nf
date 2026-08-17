@@ -3,6 +3,32 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.1.1dev - [2026-08-17]
+
+### `Added`
+
+- **Server profile**: 新增 `server` profile 加载 `conf/server.config`（仿照 `circdna.nf` 构建），含 `local` executor（96 CPUs / 400 GB）、17 物种 `genomes` map（fasta + gtf，基于 PublicDB/reference）、Docker 引擎与 per-process 资源覆盖；`input`/`outdir` 通过命令行指定。
+
+### `Fixed`
+
+- **Lint 修复（70 errors + 103 warnings → 0）**:
+  - 修复 `flair_pipeline` / `minimap2_longshot_flair` 的 include 路径（`../../` → `../../../`，文件位于 `subworkflows/local/<name>/` 子目录）
+  - 重构 `workflows/nanoseq.nf`：顶层语句（参数校验、channel 初始化、`for` 循环、`onComplete`）全部移入 `workflow NANOSEQ` 块内；`for` 改 `each`；`isOffline()` 改用 `workflow.profile.contains('offline')`
+  - `main.nf`：`WorkflowMain.initialise` 移入 `workflow NFCORE_NANOSEQ` 块
+  - 模块修复：`pepper_margin_deepvariant` 顶层 `if/else` container 改三元表达式；`deepvariant` 的 conda 检查移入 script 块；删除 `jaffal`/`m6anet_inference` 非法的 `echo true` 指令；`short_variant_calling` 中非法的 `mix(version = ...)` 具名参数写法
+  - 全流程 `Channel` → `channel`、隐式闭包 `it` 显式化、未用变量删除、多 emit 改具名形式（`name = value`）
+- **Nextflow 26 配置兼容性**: 移除 `conf/modules.config` 中的顶层 `if` 混用（改为 `process {}` 内无条件 withName + `publishDir.enabled` 控制）、`nextflow.config` 中的顶层 `def check_max` / `def trace_timestamp` 函数定义（改用 `params.trace_report_suffix` 与内联闭包）、`igenomes` 条件 includeConfig（新增 `conf/igenomes_ignored.config`），使 `nextflow config` 在 Nextflow >=26 下可正常解析。
+- **GPU 配置**: `deepvariant_gpu` 相关 `docker/singularity.runOptions` 从 `base.config` 顶层 `if` 迁移至新增的 `gpu` profile（`-profile gpu,docker`），保持 Nextflow 26 语法兼容。
+
+## 3.1.1dev - [2026-08-16]
+
+### `Added`
+
+- **flair 模块整合**: 从 `bio.nf` 迁移 17 个 FLAIR 子模块（align/bam2bed/bed2sequence/collapse/combine/correct/diff_iso_usage/diffexp/diffsplice/fusion/gtf2bed/mark_intron_retention/plot_isoform_usage/predict_productivity/quantify/transcriptome/variants）至 `modules/local/flair/`，支持 ONT/PacBio 全长转录本 fastq 的比对、纠错、去冗余与差异分析。
+- **longshot 模块**: 从 `bio.nf` 迁移 longshot 长读 SNV 检测模块至 `modules/local/longshot/`。
+- **minimap2/align 模块**: 从 `bio.nf` 迁移 nf-core 标准版 `minimap2/align` 至 `modules/local/minimap2/align/`，供转录本比对与变异分析子流程使用。
+- **子流程**: 新增 `subworkflows/local/flair_pipeline`（flair align → correct → collapse）与 `subworkflows/local/minimap2_longshot_flair`（minimap2 比对 → longshot 变异 → flair variants）。
+
 ## [3.1.0] - 2023-03-10
 
 ### Major enhancements

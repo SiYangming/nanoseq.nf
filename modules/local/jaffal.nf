@@ -1,5 +1,4 @@
 process JAFFAL {
-    echo true
     label 'process_medium'
 
     conda "bioconda::jaffa=2.3.0"

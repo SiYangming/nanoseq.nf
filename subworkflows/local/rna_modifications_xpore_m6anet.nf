@@ -61,9 +61,9 @@ workflow RNA_MODIFICATION_XPORE_M6ANET {
     }
 
     emit:
-    ch_nanopolish_outputs
-    nanopolish_version
-    ch_xpore_dataprep_dirs
-    xpore_version
-    m6anet_version
+    ch_nanopolish_outputs = ch_nanopolish_outputs
+    nanopolish_version    = nanopolish_version
+    ch_xpore_dataprep_dirs = ch_xpore_dataprep_dirs
+    xpore_version         = xpore_version
+    m6anet_version        = m6anet_version
 }

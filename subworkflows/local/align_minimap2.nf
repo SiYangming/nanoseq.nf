@@ -19,10 +19,10 @@ workflow ALIGN_MINIMAP2 {
     minimap2_version = MINIMAP2_INDEX.out.versions
 
     ch_index
-        .cross(ch_fastq) { it -> it[-1] }
+        .cross(ch_fastq) { row -> row[-1] }
         .flatten()
         .collate(13)
-        .map { it -> [ it[7], it[8], it[0], it[1], it[2], it[3], it[4], it[5] ] } // [ sample, fastq, fasta, sizes, gtf, bed, is_transcripts, index ]
+        .map { row -> [ row[7], row[8], row[0], row[1], row[2], row[3], row[4], row[5] ] } // [ sample, fastq, fasta, sizes, gtf, bed, is_transcripts, index ]
         .set { ch_index }
 
     /*
@@ -32,7 +32,7 @@ workflow ALIGN_MINIMAP2 {
     ch_align_sam = MINIMAP2_ALIGN.out.align_sam
 
     emit:
-    ch_index
-    minimap2_version
-    ch_align_sam
+    ch_index         = ch_index
+    minimap2_version = minimap2_version
+    ch_align_sam     = ch_align_sam
 }

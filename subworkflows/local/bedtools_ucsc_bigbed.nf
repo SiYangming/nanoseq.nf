@@ -25,7 +25,7 @@ workflow BEDTOOLS_UCSC_BIGBED {
     bed12tobigbed_version = UCSC_BED12TOBIGBED.out.versions
 
     emit:
-    bedtools_version
-    ch_bigbed
-    bed12tobigbed_version
+    bedtools_version      = bedtools_version
+    ch_bigbed             = ch_bigbed
+    bed12tobigbed_version = bed12tobigbed_version
 }
