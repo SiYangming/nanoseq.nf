@@ -144,7 +144,10 @@ workflow NANOSEQ{
     // Nextflow is unable to recursively download directories via HTTPS
     if (workflow.profile.contains('test') && !workflow.profile.contains('vc')) {
         if (!params.skip_modification_analysis) {
-            if (!isOffline()) {
+            if (params.input_path) {
+                // Use locally provided test data (e.g. testdatasets/), avoids network download
+                ch_input_path = channel.fromPath(params.input_path, checkIfExists: true)
+            } else if (!isOffline()) {
                 GET_TEST_DATA ()
                 GET_TEST_DATA.out.ch_input_dir_path
                     .set { ch_input_path }
@@ -429,13 +432,20 @@ workflow NANOSEQ{
         )
     }
 
+    // Nextflow 26：workflow 块内注册的 onComplete 闭包其 delegate 为 WorkflowMetadata，
+    // 直接引用 params / projectDir / workflow / log 会解析为 null，需先捕获为局部变量
+    def onCompleteParams    = params
+    def onCompleteProjectDir = projectDir
+    def onCompleteWorkflow  = workflow
+    def onCompleteLog       = log
+
     workflow.onComplete {
-        if (params.email) {
-            NfcoreTemplate.email(workflow, params, summary_params, projectDir, log, multiqc_report)
+        if (onCompleteParams.email) {
+            NfcoreTemplate.email(onCompleteWorkflow, onCompleteParams, summary_params, onCompleteProjectDir, onCompleteLog, multiqc_report)
         }
-        NfcoreTemplate.summary(workflow, params, log)
-        if (params.hook_url) {
-            NfcoreTemplate.IM_notification(workflow, params, summary_params, projectDir, log)
+        NfcoreTemplate.summary(onCompleteWorkflow, onCompleteParams, onCompleteLog)
+        if (onCompleteParams.hook_url) {
+            NfcoreTemplate.IM_notification(onCompleteWorkflow, onCompleteParams, summary_params, onCompleteProjectDir, onCompleteLog)
         }
     }
 }
