@@ -1,39 +1,8 @@
 {
-    "sarscov2 - nanopore - stub": {
-        "content": [
-            {
-                "0": [
-                    
-                ],
-                "1": [
-                    
-                ],
-                "2": [
-                    
-                ],
-                "drimseq_plots": [
-                    
-                ],
-                "drimseq_results": [
-                    
-                ],
-                "versions_flair": [
-                    
-                ]
-            }
-        ],
-        "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.2"
-        },
-        "timestamp": "2026-01-25T23:30:24.559678"
-    },
     "test-diffsplice": {
         "content": [
             {
-                "0": [
-                    
-                ],
+                "0": [],
                 "1": [
                     [
                         {
@@ -47,22 +16,16 @@
                         ]
                     ]
                 ],
-                "2": [
-                    
-                ],
+                "2": [],
                 "3": [
                     [
                         "FLAIR_DIFFSPLICE",
                         "flair",
-                        "FLAIR 3.0.0"
+                        "FLAIR 3.0.1"
                     ]
                 ],
-                "drimseq_plots": [
-                    
-                ],
-                "drimseq_results": [
-                    
-                ],
+                "drimseq_plots": [],
+                "drimseq_results": [],
                 "quant_results": [
                     [
                         {
@@ -80,45 +43,16 @@
                     [
                         "FLAIR_DIFFSPLICE",
                         "flair",
-                        "FLAIR 3.0.0"
+                        "FLAIR 3.0.1"
                     ]
                 ]
             }
         ],
+        "timestamp": "2026-08-21T11:36:13.991504",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T16:58:17.024625"
-    },
-    "sarscov2 - nanopore": {
-        "content": [
-            {
-                "0": [
-                    
-                ],
-                "1": [
-                    
-                ],
-                "2": [
-                    
-                ],
-                "drimseq_plots": [
-                    
-                ],
-                "drimseq_results": [
-                    
-                ],
-                "versions_flair": [
-                    
-                ]
-            }
-        ],
-        "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.2"
-        },
-        "timestamp": "2026-01-23T09:41:36.114225"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     },
     "test-diffsplice - stub": {
         "content": [
@@ -151,7 +85,7 @@
                     [
                         "FLAIR_DIFFSPLICE",
                         "flair",
-                        "FLAIR 3.0.0"
+                        "FLAIR 3.0.1"
                     ]
                 ],
                 "drimseq_plots": [
@@ -182,15 +116,15 @@
                     [
                         "FLAIR_DIFFSPLICE",
                         "flair",
-                        "FLAIR 3.0.0"
+                        "FLAIR 3.0.1"
                     ]
                 ]
             }
         ],
+        "timestamp": "2026-08-21T11:36:20.495637",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T16:58:22.938429"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

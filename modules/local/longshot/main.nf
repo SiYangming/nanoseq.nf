@@ -33,7 +33,7 @@ process LONGSHOT {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        longshot: \$(longshot --version 2>&1 | sed 's/^.*longshot //')
+        longshot: \$(longshot --version 2>&1 | grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+' | head -1)
     END_VERSIONS
     """
 
@@ -44,7 +44,7 @@ process LONGSHOT {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        longshot: \$(longshot --version 2>&1 | sed 's/^.*longshot //')
+        longshot: \$(longshot --version 2>&1 | grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+' | head -1)
     END_VERSIONS
     """
 }

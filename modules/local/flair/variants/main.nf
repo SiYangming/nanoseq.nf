@@ -9,7 +9,8 @@ process FLAIR_VARIANTS {
 
     input:
     tuple val(meta), path(manifest), path(bams), path(isoforms_bed), path(isoforms_fa)
-    tuple path(genome), path(fai)
+    path genome
+    path fai
     path(gtf)
 
     output:

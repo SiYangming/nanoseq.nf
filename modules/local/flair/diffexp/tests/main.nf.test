@@ -24,7 +24,8 @@ nextflow_process {
         then {
             assertAll(
                 { assert process.success },
-                { assert snapshot(process.out).match() }
+                // PDF QC plots are non-deterministic (R output); only assert the TSV results and versions
+                { assert snapshot(process.out.deseq2_results, process.out.versions_flair).match() }
             )
         }
 

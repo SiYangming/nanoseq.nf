@@ -35,9 +35,11 @@ On release, automated continuous integration tests run the pipeline on a [full-s
    - Short variant calling ([`medaka`](https://github.com/nanoporetech/medaka), [`deepvariant`](https://github.com/google/deepvariant), or [`pepper_margin_deepvariant`](https://github.com/kishwarshafin/pepper))
    - Structural variant calling ([`sniffles`](https://github.com/fritzsedlazeck/Sniffles) or [`cutesv`](https://github.com/tjiangHIT/cuteSV))
 7. RNA specific downstream analysis:
-   - Transcript reconstruction and quantification ([`bambu`](https://bioconductor.org/packages/release/bioc/html/bambu.html) or [`StringTie2`](https://ccb.jhu.edu/software/stringtie/))
+   - Transcript reconstruction and quantification ([`bambu`](https://bioconductor.org/packages/release/bioc/html/bambu.html), [`StringTie2`](https://ccb.jhu.edu/software/stringtie/) or [`FLAIR`](https://github.com/BrooksLabUCSC/flair))
      - bambu performs both transcript reconstruction and quantification
      - When StringTie2 is chosen, each sample can be processed individually and combined. After which, [`featureCounts`](http://bioinf.wehi.edu.au/featureCounts/) will be used for both gene and transcript quantification.
+     - When FLAIR is chosen, isoforms are reconstructed directly from the genome-aligned BAM with `flair transcriptome`, merged across samples into a combined transcriptome with `flair combine`, and quantified per sample with `flair quantify`.
+   - Isoform-level variant calling (optional, with FLAIR): SNV calling with [`longshot`](https://github.com/aekelboom/longshot) on the genome-aligned BAM followed by `flair variants`
    - Differential expression analysis ([`DESeq2`](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) and/or [`DEXSeq`](https://bioconductor.org/packages/release/bioc/html/DEXSeq.html))
    - RNA modification detection ([`xpore`](https://github.com/GoekeLab/xpore) and/or [`m6anet`](https://github.com/GoekeLab/m6anet))
    - RNA fusion detection ([`JAFFAL`](https://github.com/Oshlack/JAFFA))
@@ -71,6 +73,21 @@ A graphical overview of suggested routes through the pipeline depending on the d
    > - If you are using `conda`, it is highly recommended to use the [`NXF_CONDA_CACHEDIR` or `conda.cacheDir`](https://www.nextflow.io/docs/latest/conda.html) settings to store the environments in a central location for future pipeline runs.
 
 4. Start running your own analysis!
+
+## Local testing (bundled test datasets)
+
+The pipeline bundles local test data under `testdatasets/` and provides two resource-limited local test profiles (2 CPUs / 6 GB / 12 h) that can be run offline from the project root:
+
+```bash
+# Transcript quantification with FLAIR + Longshot / FLAIR variants
+#   (flair transcriptome -> combine -> quantify, plus flair variants)
+nextflow run . -profile test_nodx_flair_local,docker -resume --outdir results/test_nodx_flair
+
+# Transcript quantification with StringTie2 + featureCounts and DESeq2 / DEXSeq
+nextflow run . -profile test_nodx_stringtie_local,docker -resume --outdir results/test_nodx_stringtie
+```
+
+Replace `docker` with your container engine (`singularity`, `podman`, `conda`, ...) as needed. The corresponding samplesheets live in [`samplesheets/`](samplesheets/) (`test_nobc_nodx_flair_local.csv`, `test_nobc_nodx_stringtie_local.csv`) and the profiles in [`conf/`](conf/) (`test_nodx_flair_local.config`, `test_nodx_stringtie_local.config`). See [`testdatasets/README.md`](testdatasets/README.md) for more details on the bundled data.
 
 ## Documentation
 

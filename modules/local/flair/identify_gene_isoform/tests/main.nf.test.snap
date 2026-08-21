@@ -1,0 +1,45 @@
+{
+    "identify_gene_isoform - bed, gtf": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test.annotated.bed:md5,db51e4069d74caa256744ef957c5d911"
+                    ]
+                ],
+                "1": [
+                    [
+                        "FLAIR_IDENTIFYGENEISOFORM",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ],
+                "annotated_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test.annotated.bed:md5,db51e4069d74caa256744ef957c5d911"
+                    ]
+                ],
+                "versions_flair": [
+                    [
+                        "FLAIR_IDENTIFYGENEISOFORM",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T14:53:56.044315",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

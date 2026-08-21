@@ -31,10 +31,8 @@ nextflow_process {
             process {
                 """
                 input[0] = FLAIR_ALIGN.out.bam.join(FLAIR_ALIGN.out.bai)
-                input[1] = [ [ id:'genome' ], // meta
-                             file("\${projectDir}/modules/local/flair/testdata/genome.fa", checkIfExists: true) ]
-                input[2] = [ [ id:'genome' ], // meta
-                             file("\${projectDir}/modules/local/flair/testdata/basic.annotation.gtf", checkIfExists: true) ]
+                input[1] = file("\${projectDir}/modules/local/flair/testdata/genome.fa", checkIfExists: true)
+                input[2] = file("\${projectDir}/modules/local/flair/testdata/basic.annotation.gtf", checkIfExists: true)
                 """
             }
         }
@@ -56,10 +54,8 @@ nextflow_process {
             process {
                 """
                 input[0] = FLAIR_ALIGN.out.bam.join(FLAIR_ALIGN.out.bai)
-                input[1] = [ [ id:'genome' ], // meta
-                             file("\${projectDir}/modules/local/flair/testdata/genome.fa", checkIfExists: true) ]
-                input[2] = [ [ id:'genome' ], // meta
-                             file("\${projectDir}/modules/local/flair/testdata/basic.annotation.gtf", checkIfExists: true) ]
+                input[1] = file("\${projectDir}/modules/local/flair/testdata/genome.fa", checkIfExists: true)
+                input[2] = file("\${projectDir}/modules/local/flair/testdata/basic.annotation.gtf", checkIfExists: true)
                 """
             }
         }

@@ -12,7 +12,7 @@ nextflow_process {
             process {
                 """
                 // Create a dummy manifest and inputs
-                def bed = file("\${projectDir}/modules/local/flair/testdata/isoforms.bed", checkIfExists: true)
+                def bed = file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.bed", checkIfExists: true)
                 
                 // We need to construct a manifest file that points to the staged file name
                 def manifest_content = "sample1\\tisoform\\t\${bed.name}"

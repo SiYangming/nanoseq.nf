@@ -9,19 +9,19 @@
                             "single_end": false
                         },
                         [
-                            "test.annotated_transcripts.bed:md5,97528dff29f714ce77e2fa3049f6dc26",
-                            "test.annotated_transcripts.fa:md5,815f16acba3e0cbe2b2ef44c0fc8b7ac",
+                            "test.annotated_transcripts.bed:md5,8ee1627cb924b526ae0a4622b10a8af9",
+                            "test.annotated_transcripts.fa:md5,16ee32c33fa88cb28204aa94ce79f63f",
                             "test.chimreads.fastq:md5,d41d8cd98f00b204e9800998ecf8427e",
                             "test.fusions.isoforms.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
                             "test.fusions.isoforms.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
                             "test.prelimfusions.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
-                            "test_transcriptomechimeric.bam:md5,27bf346c75e2df1bd0a220bbc8532e82",
-                            "test_transcriptomechimeric.bam.bai:md5,7764ad6932d3b31b88056730ece526e1"
+                            "test_transcriptomechimeric.bam:md5,d8b672f9699c53e9bd04c510dc8c8a82",
+                            "test_transcriptomechimeric.bam.bai:md5,5ff63d5bfe53db8c8991ba74ae39aa6d"
                         ]
                     ]
                 ],
                 "1": [
-                    "versions.yml:md5,2555d57896953c8899e58e2307eb5dc1"
+                    "versions.yml:md5,c3d5d37465e9b4990ae68e6f98221d31"
                 ],
                 "output": [
                     [
@@ -30,26 +30,26 @@
                             "single_end": false
                         },
                         [
-                            "test.annotated_transcripts.bed:md5,97528dff29f714ce77e2fa3049f6dc26",
-                            "test.annotated_transcripts.fa:md5,815f16acba3e0cbe2b2ef44c0fc8b7ac",
+                            "test.annotated_transcripts.bed:md5,8ee1627cb924b526ae0a4622b10a8af9",
+                            "test.annotated_transcripts.fa:md5,16ee32c33fa88cb28204aa94ce79f63f",
                             "test.chimreads.fastq:md5,d41d8cd98f00b204e9800998ecf8427e",
                             "test.fusions.isoforms.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
                             "test.fusions.isoforms.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
                             "test.prelimfusions.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
-                            "test_transcriptomechimeric.bam:md5,27bf346c75e2df1bd0a220bbc8532e82",
-                            "test_transcriptomechimeric.bam.bai:md5,7764ad6932d3b31b88056730ece526e1"
+                            "test_transcriptomechimeric.bam:md5,d8b672f9699c53e9bd04c510dc8c8a82",
+                            "test_transcriptomechimeric.bam.bai:md5,5ff63d5bfe53db8c8991ba74ae39aa6d"
                         ]
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,2555d57896953c8899e58e2307eb5dc1"
+                    "versions.yml:md5,c3d5d37465e9b4990ae68e6f98221d31"
                 ]
             }
         ],
+        "timestamp": "2026-08-21T11:36:28.028785",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T17:17:53.369452"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

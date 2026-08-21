@@ -245,6 +245,15 @@ Runs the directRNA protocol with StringTie2 + featureCounts transcript quantific
 nextflow run . -profile test_nodx_stringtie_local,docker -resume --outdir results/test_nodx_stringtie
 ```
 
+### 3. Transcript quantification with FLAIR + Longshot / FLAIR variants (`test_nodx_flair_local`)
+
+Runs the directRNA protocol with FLAIR transcript reconstruction and quantification on the genome-aligned BAM:
+`flair transcriptome` reconstructs per-sample isoforms → `flair combine` merges them into one combined transcriptome → `flair quantify` quantifies isoform expression per sample against the combined isoforms (counts). Plus Longshot SNV calling and `flair variants` isoform-level variant calling (`--run_flair_variants`, reusing the alignment-step BAM via `--reuse_minimap2_bam true`), on the MCF7 / K562 test data with the local `chr22` reference under `testdatasets/`.
+
+```bash
+nextflow run . -profile test_nodx_flair_local,docker -resume --outdir results/test_nodx_flair
+```
+
 > Notes:
 > - Use a distinct `--outdir` for each test, otherwise results will overwrite each other.
 > - `-resume` reuses cached intermediate results from previous runs; drop it for a clean run.

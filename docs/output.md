@@ -175,13 +175,26 @@ If StringTie2 is used:
   - `counts_transcript.txt`: transcript expression estimates calculated by featureCounts.
   - `counts_transcript.txt.summary`: FeatureCounts transcript level log file.
 
+If FLAIR is used:
+
+- `flair/transcriptome/`
+  - `*.isoforms.bed`: per sample reconstructed isoform BED from `flair transcriptome`.
+  - `*.isoforms.gtf`: per sample reconstructed isoform GTF.
+  - `*.isoforms.fa`: per sample reconstructed isoform sequences (FASTA).
+- `flair/quantify/`
+  - `*.counts.tsv`: per sample isoform expression counts from `flair quantify`.
+  - `*.tpm.tsv`: per sample isoform expression estimates in TPM.
+- `flair/variants/` (only when `--run_flair_variants` is enabled)
+  - `*.longshot.vcf`: per sample SNV calls produced by _Longshot_ on the genome-aligned BAM.
+  - `*.vcf`: per sample isoform-level variants produced by `flair variants`.
+
 </details>
 
 _Documentation_:
-[bambu](https://bioconductor.org/packages/release/bioc/html/bambu.html), [StringTie2](https://ccb.jhu.edu/software/stringtie/), [featureCounts](http://bioinf.wehi.edu.au/featureCounts/)
+[bambu](https://bioconductor.org/packages/release/bioc/html/bambu.html), [StringTie2](https://ccb.jhu.edu/software/stringtie/), [featureCounts](http://bioinf.wehi.edu.au/featureCounts/), [FLAIR](https://github.com/BrooksLabUCSC/flair)
 
 _Description_:
-After genomic alignment, novel transcripts can be reconstructed using tools such as bambu and StringTie2. Quantification can then be performed on a more complete annotation based on the transcripts detected within a given set of samples. bambu performs both the reconstruction and quantification steps. An an alternative approach, we also provides an option to run StringTie2 to identify novel transcripts. However, when multiple samples are provided, quantification for multiple samples are not implemented explicitly in the software. Hence a second step is required to merge novel transcripts across multiple samples followed by quantification for both gene and transcripts using featureCounts. You can skip transcript reconstruction and quantification by providing the `--skip_quantification` parameter.
+After genomic alignment, novel transcripts can be reconstructed using tools such as bambu and StringTie2. Quantification can then be performed on a more complete annotation based on the transcripts detected within a given set of samples. bambu performs both the reconstruction and quantification steps. An an alternative approach, we also provides an option to run StringTie2 to identify novel transcripts. However, when multiple samples are provided, quantification for multiple samples are not implemented explicitly in the software. Hence a second step is required to merge novel transcripts across multiple samples followed by quantification for both gene and transcripts using featureCounts. As a third option, FLAIR can be used to reconstruct isoforms directly from the genome-aligned BAM (`flair transcriptome`) and quantify isoform expression per sample (`flair quantify`). When `--run_flair_variants` is enabled, _Longshot_ is used to call SNVs on the genome-aligned BAM (reusing the alignment step BAM when `--reuse_minimap2_bam` is set) and `flair variants` is used to call isoform-level variants. You can skip transcript reconstruction and quantification by providing the `--skip_quantification` parameter.
 
 ## Differential expression analysis
 
@@ -197,7 +210,7 @@ _Documentation_:
 [DESeq2](https://bioconductor.org/packages/release/bioc/html/DESeq2.html), [DEXSeq](https://bioconductor.org/packages/release/bioc/html/DEXSeq.html)
 
 _Description_:
-If multiple conditions and multiple replicates are available then the pipeline is able to run differential analysis on gene and transcripts with DESeq2 and DEXSeq, respectively. These steps won't be run if you provide the `--skip_quantification` or `--skip_differential_analysis` parameters or if all of the samples in the samplesheet don't have the same FASTA and GTF reference files.
+If multiple conditions and multiple replicates are available then the pipeline is able to run differential analysis on gene and transcripts with DESeq2 and DEXSeq, respectively. These steps won't be run if you provide the `--skip_quantification` or `--skip_differential_analysis` parameters or if all of the samples in the samplesheet don't have the same FASTA and GTF reference files. Note that the differential analysis step currently applies to the bambu and StringTie2 quantification methods only; FLAIR quantification outputs per-sample isoform counts/TPM which can be used with FLAIR's own `flair diffExp`/`diffsplice` tools for differential analysis.
 
 ## RNA modification analysis
 

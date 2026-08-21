@@ -1,27 +1,4 @@
 {
-    "variants - simple": {
-        "content": [
-            {
-                "0": [
-                    
-                ],
-                "1": [
-                    
-                ],
-                "variants": [
-                    
-                ],
-                "versions": [
-                    
-                ]
-            }
-        ],
-        "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T22:53:43.569208"
-    },
     "variants - basic": {
         "content": [
             {
@@ -34,7 +11,7 @@
                     ]
                 ],
                 "1": [
-                    "versions.yml:md5,3505f2a94aaa49a364c24a8a8b9340a0"
+                    "versions.yml:md5,c12a7b5b7c65db3dbf569a23d7502836"
                 ],
                 "variants": [
                     [
@@ -45,15 +22,15 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,3505f2a94aaa49a364c24a8a8b9340a0"
+                    "versions.yml:md5,c12a7b5b7c65db3dbf569a23d7502836"
                 ]
             }
         ],
+        "timestamp": "2026-08-21T10:57:48.246861",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-02-01T16:41:36.101468"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     },
     "variants - stub": {
         "content": [
@@ -67,7 +44,7 @@
                     ]
                 ],
                 "1": [
-                    "versions.yml:md5,3505f2a94aaa49a364c24a8a8b9340a0"
+                    "versions.yml:md5,c12a7b5b7c65db3dbf569a23d7502836"
                 ],
                 "variants": [
                     [
@@ -78,14 +55,14 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,3505f2a94aaa49a364c24a8a8b9340a0"
+                    "versions.yml:md5,c12a7b5b7c65db3dbf569a23d7502836"
                 ]
             }
         ],
+        "timestamp": "2026-08-21T10:57:54.44929",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-02-01T16:42:33.287458"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

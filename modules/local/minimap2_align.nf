@@ -22,7 +22,7 @@ process MINIMAP2_ALIGN {
     def kmer      = (params.protocol == 'directRNA') ? "-k14" : ""
     def stranded  = (params.stranded || params.protocol == 'directRNA') ? "-uf" : ""
     def junctions = (params.protocol != 'DNA' && bed) ? "--junc-bed ${file(bed)}" : ""
-    def md        = (params.call_variants && params.protocol == 'DNA') ? "--MD" : ""
+    def md        = ((params.call_variants && params.protocol == 'DNA') || params.run_flair_variants) ? "--MD" : ""
     """
     minimap2 \\
         $preset \\

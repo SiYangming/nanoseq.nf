@@ -7,35 +7,43 @@
                         {
                             "id": "test"
                         },
-                        "test.combined.bed.bed:md5,9c89dd23884d15a0125ce6455370074c"
+                        "test.combined.bed.bed:md5,1daa64ca575699f50a82cbd9f31aad3b"
                     ]
                 ],
                 "1": [
                     
                 ],
                 "2": [
-                    "versions.yml:md5,85f63ecdf77ca43de1afd63398af32a9"
+                    [
+                        "FLAIR_COMBINE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
                 ],
                 "bed": [
                     [
                         {
                             "id": "test"
                         },
-                        "test.combined.bed.bed:md5,9c89dd23884d15a0125ce6455370074c"
+                        "test.combined.bed.bed:md5,1daa64ca575699f50a82cbd9f31aad3b"
                     ]
                 ],
                 "fasta": [
                     
                 ],
-                "versions": [
-                    "versions.yml:md5,85f63ecdf77ca43de1afd63398af32a9"
+                "versions_flair": [
+                    [
+                        "FLAIR_COMBINE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
                 ]
             }
         ],
+        "timestamp": "2026-08-21T14:59:29.896675",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T15:03:11.472179"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

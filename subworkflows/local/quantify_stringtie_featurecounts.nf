@@ -2,7 +2,7 @@
  * Transcript Discovery and Quantification with StringTie2 and FeatureCounts
  */
 
-include { STRINGTIE2            } from '../../modules/local/stringtie2'
+include { STRINGTIE_STRINGTIE    } from '../../modules/nf-core/stringtie/stringtie/main'
 include { STRINGTIE_MERGE       } from '../../modules/nf-core/stringtie/merge/main'
 include { SUBREAD_FEATURECOUNTS } from '../../modules/local/subread_featurecounts'
 
@@ -18,22 +18,19 @@ workflow QUANTIFY_STRINGTIE_FEATURECOUNTS {
         .join ( ch_sortbam )
         .set  { ch_sample }
 
-    /*
-     * Novel isoform detection with StringTie
-     */
-    STRINGTIE2 ( ch_sample )
-    ch_stringtie_gtf   = STRINGTIE2.out.stringtie_gtf
-    stringtie2_version = STRINGTIE2.out.versions
+    ch_annotation_gtf = ch_sample.map { meta, fasta, gtf, bam -> gtf }.unique()
 
-    ch_sample
-        .map { row -> [ row[2] ] }
-        .unique()
-        .set { ch_sample_gtf }
+    /*
+     * Novel isoform detection with StringTie (long-read mode, -L via ext.args)
+     */
+    STRINGTIE_STRINGTIE ( ch_sample.map { meta, fasta, gtf, bam -> [ meta, bam ] }, ch_annotation_gtf )
+    ch_stringtie_gtf   = STRINGTIE_STRINGTIE.out.transcript_gtf
+    stringtie2_version = STRINGTIE_STRINGTIE.out.versions
 
     /*
      * Merge isoforms across samples called by StringTie
      */
-    STRINGTIE_MERGE ( ch_stringtie_gtf.collect(), ch_sample_gtf )
+    STRINGTIE_MERGE ( ch_stringtie_gtf.map { meta, gtf -> gtf }.collect(), ch_annotation_gtf )
     ch_stringtie_merged_gtf = STRINGTIE_MERGE.out.gtf
 
     /*

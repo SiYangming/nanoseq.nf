@@ -1,0 +1,76 @@
+nextflow_workflow {
+
+    name "Test Workflow FLAIR_BAM2BED_IDENTIFY_COLLAPSE"
+    script "../main.nf"
+    workflow "FLAIR_BAM2BED_IDENTIFY_COLLAPSE"
+
+    tag "subworkflows"
+    tag "subworkflows/flair_bam2bed_identify_collapse"
+    tag "flair"
+    tag "flair/bam2bed"
+    tag "flair/identify_gene_isoform"
+    tag "flair/collapse"
+
+    test("flair_backend - genome bam to isoforms") {
+
+        config "./nextflow.config"
+
+        when {
+            workflow {
+                """
+                def test_data_dir = file("\${projectDir}/modules/local/flair/testdata", checkIfExists: true)
+
+                def bam  = file("\${test_data_dir}/basic.reads.4.sorted_md.bam", checkIfExists: true)
+                def bai  = file("\${test_data_dir}/basic.reads.4.sorted_md.bam.bai", checkIfExists: true)
+                def genome = file("\${test_data_dir}/genome.fa", checkIfExists: true)
+                def gtf  = file("\${test_data_dir}/basic.annotation.gtf", checkIfExists: true)
+                def reads = file("\${test_data_dir}/basic.reads.4.fa", checkIfExists: true)
+
+                input[0] = Channel.of([ [ id:'test' ], bam, bai ])
+                input[1] = Channel.of([ [ id:'genome' ], genome ])
+                input[2] = Channel.of([ [ id:'genome' ], gtf ])
+                input[3] = Channel.of([ [ id:'test' ], reads ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("flair_backend - stub") {
+
+        config "./nextflow.config"
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def test_data_dir = file("\${projectDir}/modules/local/flair/testdata", checkIfExists: true)
+
+                def bam  = file("\${test_data_dir}/basic.reads.4.sorted_md.bam", checkIfExists: true)
+                def bai  = file("\${test_data_dir}/basic.reads.4.sorted_md.bam.bai", checkIfExists: true)
+                def genome = file("\${test_data_dir}/genome.fa", checkIfExists: true)
+                def gtf  = file("\${test_data_dir}/basic.annotation.gtf", checkIfExists: true)
+                def reads = file("\${test_data_dir}/basic.reads.4.fa", checkIfExists: true)
+
+                input[0] = Channel.of([ [ id:'test' ], bam, bai ])
+                input[1] = Channel.of([ [ id:'genome' ], genome ])
+                input[2] = Channel.of([ [ id:'genome' ], gtf ])
+                input[3] = Channel.of([ [ id:'test' ], reads ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

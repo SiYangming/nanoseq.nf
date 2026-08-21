@@ -212,8 +212,13 @@
                 "quantification_method": {
                     "type": "string",
                     "default": "bambu",
-                    "description": "Specifies the transcript quantification method to use (available are: bambu or stringtie2). Only available when protocol is cDNA or directRNA.",
-                    "fa_icon": "fas fa-bezier-curve"
+                    "description": "Specifies the transcript quantification method to use (available are: bambu, stringtie2 or flair). Only available when protocol is cDNA or directRNA.",
+                    "fa_icon": "fas fa-bezier-curve",
+                    "enum": [
+                        "bambu",
+                        "stringtie2",
+                        "flair"
+                    ]
                 },
                 "skip_quantification": {
                     "type": "boolean",
@@ -224,6 +229,32 @@
                     "type": "boolean",
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip differential analysis with DESeq2 and DEXSeq."
+                }
+            }
+        },
+        "flair_analysis_options": {
+            "title": "FLAIR analysis options",
+            "type": "object",
+            "description": "Options to adjust the FLAIR transcript reconstruction and variant analysis",
+            "default": "",
+            "fa_icon": "fas fa-calculator",
+            "properties": {
+                "run_flair_variants": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-bezier-curve",
+                    "description": "Run Longshot and FLAIR variants analysis on the reconstructed FLAIR transcriptome. Requires --quantification_method flair."
+                },
+                "reuse_minimap2_bam": {
+                    "type": "boolean",
+                    "default": true,
+                    "fa_icon": "fas fa-bezier-curve",
+                    "description": "Reuse the genome-aligned BAM produced in the alignment step for Longshot instead of re-running minimap2 inside the FLAIR variants subworkflow."
+                },
+                "flair_extra_args": {
+                    "type": "string",
+                    "default": "",
+                    "fa_icon": "fas fa-bezier-curve",
+                    "description": "Additional command line arguments passed to the FLAIR processes (flair transcriptome, flair quantify and flair variants)."
                 }
             }
         },

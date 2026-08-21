@@ -35,6 +35,8 @@ include { STRUCTURAL_VARIANT_CALLING       } from '../subworkflows/local/structu
 include { BEDTOOLS_UCSC_BIGWIG             } from '../subworkflows/local/bedtools_ucsc_bigwig'
 include { BEDTOOLS_UCSC_BIGBED             } from '../subworkflows/local/bedtools_ucsc_bigbed'
 include { QUANTIFY_STRINGTIE_FEATURECOUNTS } from '../subworkflows/local/quantify_stringtie_featurecounts'
+include { QUANTIFY_FLAIR                   } from '../subworkflows/local/quantify_flair'
+include { MINIMAP2_LONGSHOT_FLAIR           } from '../subworkflows/local/minimap2_longshot_flair/main'
 include { DIFFERENTIAL_DESEQ2_DEXSEQ       } from '../subworkflows/local/differential_deseq2_dexseq'
 include { RNA_MODIFICATION_XPORE_M6ANET    } from '../subworkflows/local/rna_modifications_xpore_m6anet'
 include { RNA_FUSIONS_JAFFAL               } from '../subworkflows/local/rna_fusions_jaffal'
@@ -125,12 +127,25 @@ workflow NANOSEQ{
     }
 
     if (!params.skip_quantification) {
-        if (params.quantification_method != 'bambu' && params.quantification_method != 'stringtie2') {
-            exit 1, "Invalid transcript quantification option: ${params.quantification_method}. Valid options: 'bambu', 'stringtie2'"
+        if (params.quantification_method != 'bambu' && params.quantification_method != 'stringtie2' && params.quantification_method != 'flair') {
+            exit 1, "Invalid transcript quantification option: ${params.quantification_method}. Valid options: 'bambu', 'stringtie2', 'flair'"
         }
         if (params.protocol != 'cDNA' && params.protocol != 'directRNA') {
             exit 1, "Invalid protocol option if performing quantification: ${params.protocol}. Valid options: 'cDNA', 'directRNA'"
         }
+    }
+
+    if (params.run_flair_variants) {
+        if (params.quantification_method != 'flair') {
+            exit 1, "Invalid parameter combination: '--run_flair_variants' requires '--quantification_method flair'"
+        }
+        if (params.skip_quantification) {
+            exit 1, "Invalid parameter combination: '--run_flair_variants' cannot be used with '--skip_quantification'"
+        }
+    }
+
+    if (params.quantification_method == 'flair' && params.skip_alignment) {
+        exit 1, "Invalid parameter combination: '--quantification_method flair' cannot be used with '--skip_alignment' (FLAIR transcriptome requires genome-aligned BAM)"
     }
 
     ////////////////////////////////////////////////////
@@ -362,6 +377,40 @@ workflow NANOSEQ{
             ch_gene_counts       = BAMBU.out.ch_gene_counts
             ch_transcript_counts = BAMBU.out.ch_transcript_counts
             ch_software_versions = ch_software_versions.mix(BAMBU.out.versions.first().ifEmpty(null))
+        } else if (params.quantification_method == 'flair') {
+
+            /*
+             * SUBWORKFLOW: Transcript reconstruction with FLAIR transcriptome (from genome-aligned BAM)
+             * and quantification with FLAIR quantify
+             */
+            ch_flair_gtf   = ch_sample.map { it -> [ it[3] ] }.unique().map { it -> [ [id: 'annotation'], it[0] ] }
+            ch_flair_reads = ch_fastq.map { it -> [ it[0], it[1] ] }
+
+            QUANTIFY_FLAIR ( ch_nanopolish_sortbam, ch_fasta, ch_flair_gtf, ch_flair_reads )
+            ch_gene_counts       = QUANTIFY_FLAIR.out.transcript_counts
+            ch_transcript_counts = QUANTIFY_FLAIR.out.transcript_counts
+
+            if (params.run_flair_variants) {
+
+                /*
+                 * SUBWORKFLOW: Call variants with Longshot + FLAIR variants.
+                 * Reuse the genome-aligned BAM from the alignment step when --reuse_minimap2_bam
+                 * is enabled, otherwise pass Channel.empty() to run minimap2 inside the subworkflow.
+                 */
+                ch_genome_indexed = ch_fasta.join(ch_fai)                  // [meta, fasta, fai]
+                ch_gtf_plain      = ch_sample.map { it -> it[3] }.unique() // [gtf]
+                ch_reuse_bam      = params.reuse_minimap2_bam ? ch_nanopolish_sortbam : Channel.empty()
+
+                MINIMAP2_LONGSHOT_FLAIR(
+                    ch_flair_reads,
+                    ch_genome_indexed,
+                    QUANTIFY_FLAIR.out.isoforms_fa,
+                    QUANTIFY_FLAIR.out.isoforms_bed,
+                    ch_gtf_plain,
+                    ch_reuse_bam
+                )
+                ch_software_versions = ch_software_versions.mix(MINIMAP2_LONGSHOT_FLAIR.out.versions.first().ifEmpty(null))
+            }
         } else {
 
             /*
@@ -375,7 +424,7 @@ workflow NANOSEQ{
             ch_featurecounts_gene_multiqc       = QUANTIFY_STRINGTIE_FEATURECOUNTS.out.featurecounts_gene_multiqc.ifEmpty([])
             ch_featurecounts_transcript_multiqc = QUANTIFY_STRINGTIE_FEATURECOUNTS.out.featurecounts_transcript_multiqc.ifEmpty([])
         }
-        if (!params.skip_differential_analysis) {
+        if (!params.skip_differential_analysis && params.quantification_method != 'flair') {
 
             /*
              * SUBWORKFLOW: Differential gene and transcript analysis with DESeq2 and DEXseq

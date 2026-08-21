@@ -1,0 +1,252 @@
+{
+    "test_flair_stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_all_corrected.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "5": [
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_ALIGN",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_COLLAPSE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_CORRECT",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ],
+                "bam": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_all_corrected.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "isoforms_bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "isoforms_fa": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "isoforms_gtf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_ALIGN",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_COLLAPSE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_CORRECT",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T17:32:49.482028",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "simple": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.bam:md5,03893908e86cfb735dd76e80111f51b9"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_all_corrected.bed:md5,13eb59b7539b95dfefb36fe6e4c2fcd3"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,dc5fa6d5afc2892e9eb8d39f6b044c10"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,a0397653f63fad3d6affb9fc3d41cc8f"
+                    ]
+                ],
+                "4": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,8f65e99540d98a0db9b04faf926f608d"
+                    ]
+                ],
+                "5": [
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_ALIGN",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_COLLAPSE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_CORRECT",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ],
+                "bam": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.bam:md5,03893908e86cfb735dd76e80111f51b9"
+                    ]
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_all_corrected.bed:md5,13eb59b7539b95dfefb36fe6e4c2fcd3"
+                    ]
+                ],
+                "isoforms_bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,dc5fa6d5afc2892e9eb8d39f6b044c10"
+                    ]
+                ],
+                "isoforms_fa": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,8f65e99540d98a0db9b04faf926f608d"
+                    ]
+                ],
+                "isoforms_gtf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,a0397653f63fad3d6affb9fc3d41cc8f"
+                    ]
+                ],
+                "versions": [
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_ALIGN",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_COLLAPSE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_ALIGN_CORRECT_COLLAPSE:FLAIR_CORRECT",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T17:29:48.416081",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

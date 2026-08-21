@@ -2,8 +2,8 @@
 // Subworkflow to call variants using Longshot and run Flair variants
 //
 
-include { MINIMAP2_ALIGN } from '../../../modules/local/minimap2/align/main'
-include { MINIMAP2_ALIGN as MINIMAP2_ALIGN_TRANSCRIPTOME } from '../../../modules/local/minimap2/align/main'
+include { MINIMAP2_ALIGN as MINIMAP2_ALIGN_GENOME } from '../../../modules/nf-core/minimap2/align/main'
+include { MINIMAP2_ALIGN as MINIMAP2_ALIGN_TRANSCRIPTOME } from '../../../modules/nf-core/minimap2/align/main'
 include { LONGSHOT }       from '../../../modules/local/longshot/main'
 include { FLAIR_VARIANTS } from '../../../modules/local/flair/variants/main'
 include { SAMTOOLS_FAIDX } from '../../../modules/nf-core/samtools/faidx/main'
@@ -15,6 +15,7 @@ workflow MINIMAP2_LONGSHOT_FLAIR {
     ch_isoforms_fa   // channel: [ val(meta), fasta ]
     ch_isoforms_bed  // channel: [ val(meta), bed ]
     ch_gtf           // channel: [ gtf ]
+    ch_genome_bam    // channel: [ val(meta), bam, bai ] (optional; pass Channel.empty() to run minimap2 internally)
 
     main:
     ch_versions = channel.empty()
@@ -31,24 +32,15 @@ workflow MINIMAP2_LONGSHOT_FLAIR {
     ch_versions = ch_versions.mix(FILTER_FASTA.out.versions)
 
     //
-    // 1. Align reads to genome
+    // 1. Align reads to transcriptome (for Flair Variants)
     //
-    MINIMAP2_ALIGN (
-        ch_reads,
-        ch_genome.map { pair -> [pair[0], pair[1]] }, // [meta, fasta]
-        true, // bam_format
-        'bai', // bam_index_extension
-        false, // cigar_paf_format
-        false  // cigar_bam
-    )
-    ch_versions = ch_versions.mix(MINIMAP2_ALIGN.out.versions)
-
-    //
-    // 1b. Align reads to transcriptome (for Flair Variants)
-    //
+    // Keyed join is required here: each sample's reads must be aligned against its own
+    // reconstructed isoforms. Passing two independent tuple channels would pair them by
+    // emission order (not by meta key), which can cross-align samples.
+    ch_tx_align_input = ch_reads.join(ch_filtered_isoforms_fa) // [meta, reads, fa]
     MINIMAP2_ALIGN_TRANSCRIPTOME (
-        ch_reads,
-        ch_filtered_isoforms_fa,
+        ch_tx_align_input.map { meta, reads, fa -> [meta, reads] },
+        ch_tx_align_input.map { meta, reads, fa -> [meta, fa] },
         true, // bam_format
         'bai', // bam_index_extension
         false, // cigar_paf_format
@@ -68,8 +60,26 @@ workflow MINIMAP2_LONGSHOT_FLAIR {
     //
     // 3. Call variants with Longshot
     //
-    ch_longshot_input = MINIMAP2_ALIGN.out.bam.join(MINIMAP2_ALIGN.out.index)
-    
+    // Reuse the provided genome BAM if available (ch_genome_bam not empty),
+    // otherwise align the reads to the genome with minimap2.
+    // Note: channel-level gating (no if/else on channel values) so it works
+    // with the strict syntax parser used by Nextflow 26.
+    ch_align_gate = ch_genome_bam.ifEmpty('align')
+
+    // Align reads to the genome only when no pre-computed BAM was provided
+    MINIMAP2_ALIGN_GENOME (
+        ch_reads.combine(ch_align_gate.filter { it -> it == 'align' }).map { it -> it[0..1] },
+        ch_genome.map { pair -> [pair[0], pair[1]] }, // [meta, fasta]
+        true, // bam_format
+        'bai', // bam_index_extension
+        false, // cigar_paf_format
+        false  // cigar_bam
+    )
+    ch_versions = ch_versions.mix(MINIMAP2_ALIGN_GENOME.out.versions)
+
+    // Use provided BAM when available, otherwise the freshly aligned BAM
+    ch_longshot_input = ch_genome_bam.mix(MINIMAP2_ALIGN_GENOME.out.bam.join(MINIMAP2_ALIGN_GENOME.out.index))
+
     LONGSHOT (
         ch_longshot_input,
         ch_genome,
@@ -106,8 +116,9 @@ workflow MINIMAP2_LONGSHOT_FLAIR {
 
     FLAIR_VARIANTS (
         ch_flair_inputs,
-        ch_genome.map { pair -> [pair[1], pair[2]] },
-        ch_gtf
+        ch_genome.map { pair -> pair[1] }.first(), // shared reference -> single value channel (broadcast)
+        ch_genome.map { pair -> pair[2] }.first(),
+        ch_gtf.first()
     )
     ch_versions = ch_versions.mix(FLAIR_VARIANTS.out.versions)
 
@@ -118,8 +129,14 @@ workflow MINIMAP2_LONGSHOT_FLAIR {
 
 process CREATE_MANIFEST {
     tag "$meta.id"
+    label 'process_single'
     executor 'local'
-    
+
+    conda "conda-forge::coreutils=9.5"
+    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+        'https://depot.galaxyproject.org/singularity/ubuntu:24.04' :
+        'quay.io/biocontainers/ubuntu:24.04' }"
+
     input:
     tuple val(meta), path(bam), path(vcf)
     

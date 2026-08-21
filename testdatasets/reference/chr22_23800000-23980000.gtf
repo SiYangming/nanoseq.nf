@@ -253,4 +253,20 @@ chr22	BestRefSeq	CDS	23974307	23974414	.	-	0	gene_id "DDT"; gene_name "DDT"; p_i
 chr22	BestRefSeq	exon	23974307	23974439	.	-	.	gene_id "DDT"; gene_name "DDT"; p_id "P2825"; transcript_id "NM_001355.3"; tss_id "TSS9350";
 chr22	BestRefSeq	exon	23974307	23974491	.	-	.	gene_id "DDT"; gene_name "DDT"; p_id "P2825"; transcript_id "NM_001084392.1"; tss_id "TSS13567";
 chr22	BestRefSeq	exon	23979726	23979828	.	-	.	gene_id "DDT"; gene_name "DDT"; p_id "P2825"; transcript_id "NM_001355.3"; tss_id "TSS9350";
-
+chr22	BestRefSeq	start_codon	23800944	23800946	.	+	.	gene_id "SMARCB1"; gene_name "SMARCB1"; p_id "P48694"; transcript_id "NM_003073.3"; tss_id "TSS14699";
+chr22	BestRefSeq	start_codon	23800944	23800946	.	+	.	gene_id "SMARCB1"; gene_name "SMARCB1"; p_id "P19008"; transcript_id "NM_001007468.1"; tss_id "TSS14699";
+chr22	BestRefSeq	start_codon	23838985	23838987	.	-	.	gene_id "DERL3"; gene_name "DERL3"; p_id "P46367"; transcript_id "NM_001135751.1"; tss_id "TSS44197";
+chr22	BestRefSeq	start_codon	23838985	23838987	.	-	.	gene_id "DERL3"; gene_name "DERL3"; p_id "P25871"; transcript_id "NM_001002862.2"; tss_id "TSS44197";
+chr22	BestRefSeq	start_codon	23838985	23838987	.	-	.	gene_id "DERL3"; gene_name "DERL3"; p_id "P56231"; transcript_id "XM_006724371.1"; tss_id "TSS23885";
+chr22	BestRefSeq	start_codon	23838985	23838987	.	-	.	gene_id "DERL3"; gene_name "DERL3"; p_id "P34628"; transcript_id "XM_005261824.2"; tss_id "TSS15800";
+chr22	BestRefSeq	start_codon	23838985	23838987	.	-	.	gene_id "DERL3"; gene_name "DERL3"; p_id "P43576"; transcript_id "NM_198440.3"; tss_id "TSS44197";
+chr22	BestRefSeq	start_codon	23856971	23856973	.	+	.	gene_id "SLC2A11"; gene_name "SLC2A11"; p_id "P16939"; transcript_id "NM_001024938.3"; tss_id "TSS31715";
+chr22	BestRefSeq	start_codon	23857490	23857492	.	+	.	gene_id "SLC2A11"; gene_name "SLC2A11"; p_id "P6801"; transcript_id "NM_001282864.1"; tss_id "TSS16543";
+chr22	BestRefSeq	start_codon	23857490	23857492	.	+	.	gene_id "SLC2A11"; gene_name "SLC2A11"; p_id "P33659"; transcript_id "NM_030807.4"; tss_id "TSS31715";
+chr22	BestRefSeq	start_codon	23858000	23858002	.	+	.	gene_id "SLC2A11"; gene_name "SLC2A11"; p_id "P21407"; transcript_id "NM_001024939.3"; tss_id "TSS56843";
+chr22	BestRefSeq	start_codon	23894475	23894477	.	+	.	gene_id "MIF"; gene_name "MIF"; p_id "P22421"; transcript_id "NM_002415.1"; tss_id "TSS48503";
+chr22	BestRefSeq	start_codon	23961129	23961131	.	-	.	gene_id "GSTT2B"; gene_name "GSTT2B"; p_id "P44743"; transcript_id "NM_001080843.3"; tss_id "TSS28371";
+chr22	BestRefSeq	start_codon	23961129	23961131	.	-	.	gene_id "GSTT2B"; gene_name "GSTT2B"; p_id "P17237"; transcript_id "XM_005261715.2"; tss_id "TSS31477";
+chr22	BestRefSeq	start_codon	23966915	23966917	.	+	.	gene_id "DDTL"; gene_name "DDTL"; p_id "P57188"; transcript_id "NM_001084393.1"; tss_id "TSS21461";
+chr22	BestRefSeq	start_codon	23974412	23974414	.	-	.	gene_id "DDT"; gene_name "DDT"; p_id "P2825"; transcript_id "NM_001355.3"; tss_id "TSS9350";
+chr22	BestRefSeq	start_codon	23974412	23974414	.	-	.	gene_id "DDT"; gene_name "DDT"; p_id "P2825"; transcript_id "NM_001084392.1"; tss_id "TSS13567";

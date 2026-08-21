@@ -3,6 +3,39 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.1.1dev - [2026-08-21]
+
+### `Added`
+
+- **子流程重命名（规范化命名）**: `subworkflows/local/flair_pipeline`（workflow `FLAIR_ANALYSIS`）重命名为 `flair_align_correct_collapse`（workflow `FLAIR_ALIGN_CORRECT_COLLAPSE`）；`subworkflows/local/flair_backend`（workflow `FLAIR_BACKEND`）重命名为 `flair_bam2bed_identify_collapse`（workflow `FLAIR_BAM2BED_IDENTIFY_COLLAPSE`）。目录名与 workflow 名按 `FLAIR_<步骤>_<步骤>_<步骤>` 风格统一；更新 meta.yml、nf-test 引用与相关注释，4 个 nf-test 全部通过。
+
+- **FLAIR_COMBINE 多样本合并（目标3 第4步）**: `subworkflows/local/quantify_flair` 在 `flair transcriptome` 之后新增 `flair combine` 步骤，将所有样本的 per-sample isoforms（BED/FA）合并为统一转录组（`combined.combined.bed/.fa`），再交由 `flair quantify` 按样本定量；`conf/modules.config` 为 `FLAIR_COMBINE` 增加 `--include_se`（保留单外显子 isoform，flair 默认排除）。
+- **flair_backend 子流程（目标4）**: 新增 `subworkflows/local/flair_backend` 实现经典 FLAIR 后端链路：官方 `bedtools/bamtobed`（genome BAM→BED12）→ `identify_gene_isoform`（添加基因/转录本/染色体位置信息）→ `flair collapse`（聚类去冗余得到一致性序列 BED/GTF/FA）。新增 `modules/local/flair/identify_gene_isoform` 模块（含 awk 修复 blockSizes/blockStarts 尾逗号）。
+- **flair 模块升级至 v3.0.1（目标1）**: 17 个 flair 模块容器更新为 `quay.io/biocontainers/flair:3.0.1--pyhdfd78af_0`（3.0.1 移除 `mark_productivity`/`bin/bam2Bed12` 等废弃 console script、修复 `diffsplice_fishers_exact` 等安装、支持 Python 3.12-3.14）；`flair diffExp` 容器改用含 R/DESeq2 的 `quay.io/bioinfortools/flair:3.0.1`（基于官方 brookslab/flair:3.0.1）；全部模块 nf-test snapshot 重生成并清理过期条目。
+- **模块整理 local→nf-core（目标2）**: `bedtools_ucsc_bigbed` 改用官方 `bedtools/bamtobed`+`bedtools/sort`+`ucsc/bedtobigbed`（BAM→BED12→排序→BigBed，别名 `BEDTOOLS_BAMTOBED_BB` 以避免与 flair_backend 的 bamtobed 的 ext.args 冲突）；`bedtools_ucsc_bigwig` 改用官方 `bedtools/genomecov`+`ucsc/bedgraphtobigwig`；`stringtie2` 换为官方 `stringtie/stringtie`（`ext.args = '-L'` 长读模式）；`modules/local/minimap2/{align,index}`（本就为官方接口副本）整体移至 `modules/nf-core/minimap2/`；新 vendor 的 9 个官方模块登记入 `modules.json`；删除无引用副本（local `samtools/view` 旧版、`flair/bam2bed` 残留）。
+
+- **FLAIR 接入转录重建与定量**: `--quantification_method` 新增 `flair` 选项（与 `bambu`、`stringtie2` 并列）。新增 `subworkflows/local/quantify_flair` 子流程，用 `flair transcriptome` 直接从 genome-aligned BAM 重建转录本，并用 `flair quantify` 进行每个样本的异构体定量（counts/tpm）。
+- **Longshot + FLAIR variants 接入 RNA 下游**: 新增 `--run_flair_variants` 参数（需配合 `--quantification_method flair`），在转录重建后调用 `MINIMAP2_LONGSHOT_FLAIR` 子流程进行 Longshot SNV calling 与 `flair variants` 异构体变异 calling。
+- **`minimap2_longshot_flair` 子流程 BAM 复用改造**: 新增可选输入 `ch_genome_bam`。传入现成 genome BAM（`[meta, bam, bai]`）时直接复用给 Longshot；传 `Channel.empty()` 时在子流程内部运行 minimap2 比对。采用 channel 级门控（`ifEmpty` + `filter`）实现，兼容 Nextflow 26 严格语法解析器（不再使用 `.val` 等已移除操作符）。
+- **新参数**: `--reuse_minimap2_bam`（默认 `true`，控制是否复用对齐步骤的 genome BAM）与 `--flair_extra_args`（FLAIR 各进程透传参数）。主流程 minimap2 对齐在开启 `--run_flair_variants` 时自动加 `--MD`（Longshot 依赖 MD tag）。
+- **本地测试**: 新增 `conf/test_nodx_flair_local.config` 与 `samplesheets/test_nobc_nodx_flair_local.csv`（本地 testdatasets 数据），对应 profile `test_nodx_flair_local`。
+- **模块/配置**: `FLAIR_TRANSCRIPTOME`、`FLAIR_QUANTIFY`、`MINIMAP2_ALIGN_GENOME`、`MINIMAP2_ALIGN_TRANSCRIPTOME`、`LONGSHOT`、`FLAIR_VARIANTS` 在 `conf/modules.config` 中登记资源与发布路径（`results/flair/{transcriptome,quantify,variants}`）；`FLAIR_QUANTIFY` 模块输入改为单 tuple（manifest/reads/isoforms/isoform_bed）。
+
+### `Fixed`
+
+- **为本地 manifest 辅助进程补轻量容器**: `CREATE_MANIFEST` / `CREATE_READS_MANIFEST` / `CREATE_COMBINE_MANIFEST` 三个纯写文件的本地进程（`executor 'local'`）补充 `label 'process_single'`、`conda "conda-forge::coreutils=9.5"` 与基础镜像 `quay.io/biocontainers/ubuntu:24.04`（约 30 MB，singularity 分支 `depot.galaxyproject.org/singularity/ubuntu:24.04`），消除 macOS 下 "Task runtime metrics are not reported when using macOS without a container engine" 警告。
+- **清理无引用的配置 selector**: 移除 `conf/modules.config` 中为未接入主流程的 `flair_backend` 子流程预留的 `withName: BEDTOOLS_BAMTOBED` / `FLAIR_IDENTIFYGENEISOFORM`（backend 测试使用自身 `tests/nextflow.config`，不受影响），消除主流程运行时的 "There's no process matching config selector" 警告。
+- **FLAIR_COMBINE manifest 生成**: `CREATE_COMBINE_MANIFEST` 的 heredoc 因 Nextflow 脚本块缩进导致终止符 `EOF_MANIFEST` 不匹配（被写入文件、首行带缩进），`flair combine` 报 "Expected between 3 to 5 columns in manifest, got 1"；改用 `printf '%s\n'` 写出 tab 分隔的 4 列 manifest。
+- **flair_pipeline snapshot 过期**: 重新生成 `subworkflows/local/flair_pipeline/tests` 的 2 个 snapshot。
+- **Longshot 版本号解析**: `longshot --version` 输出 `Longshot: variant caller ... 1.0.0`（大写 L，sed 小写匹配失败），导致 `versions.yml` 写入非法 YAML 使 MultiQC 崩溃；改用 `grep -oE '[0-9]+\.[0-9]+\.[0-9]+'` 提取版本号（同时修复 `stub:` 块缩进）。
+- **FLAIR variants 启动密码子依赖**: `flair variants` 内部 `predictProductivity` 需要 GTF 含 `start_codon` 特征；为测试参考 `testdatasets/reference/chr22_23800000-23980000.gtf` 由 CDS 记录推导补充 17 个 `start_codon`（StringTie2 等其余分析不受影响）。
+- **测试数据**: 清理 `chr22_23800000-23980000.gtf` 末尾空行（FLAIR 的 GTF 解析在空行上崩溃）。
+- **FILTER_FASTA 容器**: 子流程中 `FILTER_FASTA` 默认 `biocontainers/samtools`（docker.io）在本地不可拉取，`conf/modules.config` 改用与 `SAMTOOLS_FAIDX` 一致的 wave 镜像 `community.wave.seqera.io/library/minimap2_samtools:33bb43c18d22e29c`。
+- **nf-test 资源限制**: 新增仓库根 `nf-test.config`（`configFile = tests/nextflow.config`）与 `tests/nextflow.config`（`process.resourceLimits` 2 CPUs / 6 GB / 12 h），使模块/子流程测试可在小内存机器上运行；`flair/quantify` 与 `minimap2_longshot_flair` 测试配置同步设置显式 `memory/cpus/time`。
+- **FLAIR_TRANSCRIPTOME 参考通道广播**: 共享参考（fasta/gtf）由 `.collect()` 改为 `.first()` 单发射值通道。`.collect()` 会把每个样本的同名参考文件（如 4 份 `chr22_23800000-23980000.fa`）打包传给 `path` 输入，触发 "input file name collision" 错误；单发射值通道按设计广播给每个样本 BAM。
+- **转录本比对按键配对**: `MINIMAP2_ALIGN_TRANSCRIPTOME` 的两路 tuple 通道（reads 与 per-sample filtered isoforms.fa）按发射顺序位置配对（非 meta key），导致样本间交叉比对（如 MCF7 reads 对到 K562 isoforms）。改为先 `ch_reads.join(ch_filtered_isoforms_fa)` 按键配对，再拆分为两路同序通道传入。
+- **FLAIR_VARIANTS 输入签名**: 模块第二路输入 `tuple path(genome), path(fai)` 在同时存在多 tuple 通道与单发射 path 通道时，进程仅执行 1 个任务（与 `tupleN + pathN + path1` 组合的多输入配对语义相关）。改为独立的 `path genome` / `path fai` 输入，并在子流程调用处以 `.first()` 单发射值通道传入，使每个样本各执行一次 variants calling。
+
 ## 3.1.1dev - [2026-08-17]
 
 ### `Added`

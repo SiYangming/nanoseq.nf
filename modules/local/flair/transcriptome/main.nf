@@ -9,8 +9,8 @@ process FLAIR_TRANSCRIPTOME {
 
     input:
     tuple val(meta), path(bam), path(bai)
-    tuple val(meta2), path(genome)
-    tuple val(meta3), path(gtf)
+    path genome
+    path gtf
 
     output:
     tuple val(meta), path("${prefix}.isoforms.bed")         , emit: isoforms_bed

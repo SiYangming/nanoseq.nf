@@ -1,0 +1,6 @@
+name: flair
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bioconda::flair=3.0.1
