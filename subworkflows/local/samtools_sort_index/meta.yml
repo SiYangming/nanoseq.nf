@@ -1,0 +1,21 @@
+## nf-core/nanoseq: samtools_sort_index subworkflow
+# Sort an input BAM file with `samtools sort` and index it with `samtools index`.
+# Outputs `[meta, sorted.bam, bai]` tuples and combined versions.
+
+input:
+  - ch_bam:
+      type: map
+      description: |
+        Groovy Map containing sample information
+        e.g. [ id:'test' ]
+      pattern: "[{id}]"
+
+output:
+  - bam_bai:
+      type: file
+      description: Sorted BAM file and its index
+      pattern: "*.{bam,bai}"
+  - versions:
+      type: file
+      description: Combined software versions
+      pattern: "versions.yml"

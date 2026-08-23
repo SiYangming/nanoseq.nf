@@ -1,0 +1,36 @@
+nextflow_workflow {
+
+    name "Test Workflow BEDTOOLS_UCSC_BIGWIG"
+    script "../main.nf"
+    workflow "BEDTOOLS_UCSC_BIGWIG"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/bedtools_ucsc_bigwig"
+    tag "bedtools/genomecov"
+    tag "ucsc/bedgraphtobigwig"
+
+    test("bedtools_ucsc_bigwig - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def bam = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam", checkIfExists: true)
+                def bai = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam.bai", checkIfExists: true)
+                def sizes = file("\${projectDir}/modules/local/pepper_margin_deepvariant/tests/testdata/genome.sizes", checkIfExists: true)
+                input[0] = Channel.of([
+                    [ id:'test', single_end:true ], sizes, false, bam, bai
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

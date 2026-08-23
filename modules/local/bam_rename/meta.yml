@@ -1,0 +1,31 @@
+name: bam_rename
+description: Rename a BAM file to match the sample id
+keywords:
+  - bam
+  - rename
+tools:
+  - sed:
+      description: Stream editor for filtering and transforming text
+      homepage: https://www.gnu.org/software/sed/
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information (e.g. [ id:'test' ])
+    - bam:
+        type: file
+        description: Input BAM file
+        pattern: "*.{bam}"
+output:
+  - bam:
+      - meta:
+          type: map
+      - "*.bam":
+          type: file
+          description: Renamed BAM file
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

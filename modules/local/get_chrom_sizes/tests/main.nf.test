@@ -1,0 +1,30 @@
+nextflow_process {
+
+    name "Test Process GET_CHROM_SIZES"
+    script "../main.nf"
+    process "GET_CHROM_SIZES"
+
+    tag "modules"
+    tag "modules_nanoseq"
+    tag "get_chrom_sizes"
+
+    test("get_chrom_sizes - fasta") {
+
+        when {
+            process {
+                """
+                input[0] = [ file("\${projectDir}/testdatasets/reference/chr22_23800000-23980000.fa", checkIfExists: true), 'chr22_23800000-23980000.fa;chr22_23800000-23980000.gtf' ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

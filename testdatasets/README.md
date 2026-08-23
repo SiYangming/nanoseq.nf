@@ -254,9 +254,57 @@ Runs the directRNA protocol with FLAIR transcript reconstruction and quantificat
 nextflow run . -profile test_nodx_flair_local,docker -resume --outdir results/test_nodx_flair
 ```
 
+**Results produced** (under `results/test_nodx_flair/`):
+
+| Path | Content |
+|---|---|
+| `flair/transcriptome/` | per-sample isoforms: `{sample}.isoforms.bed` / `.gtf` / `.fa` |
+| `flair/combine/` | combined transcriptome across samples: `*.bed` / `*.fa` (+ `*.combine.manifest.tsv`) |
+| `flair/quantify/` | per-sample isoform quantification: `{sample}.counts.tsv` / `{sample}.tpm.tsv` |
+| `flair/variants/` | Longshot SNVs `{sample}.longshot.vcf` + `flair variants` isoform-level variants `*.vcf` |
+
+### 4. FLAIR feature tests (nf-test)
+
+Besides the end-to-end flow above (`flair transcriptome → combine → quantify` + Longshot / `flair variants`), every FLAIR subworkflow and module ships its own nf-test suite so each newly added feature can be exercised in isolation. All tests below are verified to pass.
+
+**Subworkflow-level** — the three FLAIR pipelines assembled from the modules:
+
+```bash
+nf-test test subworkflows/local/flair_align_correct_collapse    # flair align → correct → collapse (classic FLAIR pipeline)
+nf-test test subworkflows/local/flair_bam2bed_identify_collapse  # bedtools bamtobed → identify_gene_isoform → collapse (backend pipeline)
+nf-test test subworkflows/local/minimap2_longshot_flair          # minimap2 genome/transcriptome alignment + Longshot SNVs + flair variants
+```
+
+**Module-level** — all 17 FLAIR modules (25 tests):
+
+```bash
+nf-test test modules/local/flair
+```
+
+| Module | Feature covered |
+|---|---|
+| `flair/align` | minimap2 long-read alignment → BED12 |
+| `flair/transcriptome` | de-novo transcriptome directly from BAM (3× faster than correct + collapse) |
+| `flair/correct` | splice-site correction against the reference annotation |
+| `flair/collapse` | clustering corrected reads into high-confidence isoforms |
+| `flair/combine` | merging per-sample transcriptomes into one combined set |
+| `flair/quantify` | isoform expression quantification (counts / TPM) |
+| `flair/variants` | isoform-level variant calling |
+| `flair/diffexp` | differential expression between conditions (DESeq2) |
+| `flair/diffsplice` | differential splicing / isoform usage (DRIMSeq) |
+| `flair/diff_iso_usage` | differential isoform usage between two samples |
+| `flair/fusion` | fusion gene detection from long reads |
+| `flair/mark_intron_retention` | intron-retention annotation |
+| `flair/predict_productivity` | isoform productivity prediction |
+| `flair/plot_isoform_usage` | isoform usage plotting |
+| `flair/gtf2bed` | GTF → BED conversion |
+| `flair/bed2sequence` | sequence extraction from BED against a genome FASTA |
+| `flair/identify_gene_isoform` | gene/isoform annotation of BED12 against a GTF |
+
 > Notes:
 > - Use a distinct `--outdir` for each test, otherwise results will overwrite each other.
 > - `-resume` reuses cached intermediate results from previous runs; drop it for a clean run.
 > - Replace `docker` with your container engine (`singularity`, `podman`, `conda`, ...) as needed.
-> - Both tests are resource-limited by `process.resourceLimits` (2 CPUs / 6 GB / 12 h) in their configs, so they can run on a small local machine.
+> - All three tests are resource-limited by `process.resourceLimits` (2 CPUs / 6 GB / 12 h) in their configs, so they can run on a small local machine.
+> - The FLAIR nf-tests run with `NXF_OFFLINE=true` to avoid pulling remote configs; first run generates snapshots with `--update-snapshot`.
 

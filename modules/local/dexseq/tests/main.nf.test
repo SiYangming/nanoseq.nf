@@ -1,0 +1,33 @@
+nextflow_process {
+
+    name "Test Process DEXSEQ"
+    script "../main.nf"
+    process "DEXSEQ"
+
+    tag "modules"
+    tag "modules_nanoseq"
+    tag "dexseq"
+
+    test("dexseq - counts") {
+
+        when {
+            params {
+                quantification_method = 'stringtie2'
+            }
+            process {
+                """
+                input[0] = file("\${projectDir}/modules/local/dexseq/tests/testdata/counts_transcript.txt", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

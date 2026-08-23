@@ -10,6 +10,11 @@
                         "git_sha": "c8e35eb2055c099720a75538d1b8adb3fb5a464c",
                         "installed_by": ["modules"]
                     },
+                    "cutesv": {
+                        "branch": "master",
+                        "git_sha": "54a59758f9960c54c2db165b8af26ec898dfd13f",
+                        "installed_by": ["modules"]
+                    },
                     "bedtools/bamtobed": {
                         "branch": "master",
                         "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
@@ -30,9 +35,29 @@
                         "git_sha": "c8e35eb2055c099720a75538d1b8adb3fb5a464c",
                         "installed_by": ["modules"]
                     },
+                    "deepvariant/rundeepvariant": {
+                        "branch": "master",
+                        "git_sha": "29031bf70ae8117b235400aca32796a433c733f2",
+                        "installed_by": ["modules"]
+                    },
+                    "deseq2/differential": {
+                        "branch": "master",
+                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "installed_by": ["modules"]
+                    },
                     "fastqc": {
                         "branch": "master",
                         "git_sha": "c8e35eb2055c099720a75538d1b8adb3fb5a464c",
+                        "installed_by": ["modules"]
+                    },
+                    "graphmap2/align": {
+                        "branch": "master",
+                        "git_sha": "035212d906392a6b8d73ccc672318043d6895d40",
+                        "installed_by": ["modules"]
+                    },
+                    "graphmap2/index": {
+                        "branch": "master",
+                        "git_sha": "035212d906392a6b8d73ccc672318043d6895d40",
                         "installed_by": ["modules"]
                     },
                     "minimap2/align": {
@@ -58,6 +83,11 @@
                     "nanoplot": {
                         "branch": "master",
                         "git_sha": "3822e04e49b6d89b7092feb3480d744cb5d9986b",
+                        "installed_by": ["modules"]
+                    },
+                    "qcat": {
+                        "branch": "master",
+                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
                         "installed_by": ["modules"]
                     },
                     "samtools/faidx": {
@@ -95,12 +125,22 @@
                         "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
                         "installed_by": ["modules"]
                     },
+                    "sniffles": {
+                        "branch": "master",
+                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "installed_by": ["modules"]
+                    },
                     "stringtie/merge": {
                         "branch": "master",
                         "git_sha": "c8e35eb2055c099720a75538d1b8adb3fb5a464c",
                         "installed_by": ["modules"]
                     },
                     "stringtie/stringtie": {
+                        "branch": "master",
+                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "installed_by": ["modules"]
+                    },
+                    "subread/featurecounts": {
                         "branch": "master",
                         "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
                         "installed_by": ["modules"]
@@ -138,7 +178,13 @@
                 }
             },
             "subworkflows": {
-                "nf-core": {}
+                "nf-core": {
+                    "bam_stats_samtools": {
+                        "branch": "master",
+                        "git_sha": "156feda0cb6589cd29c04902004fa3b53bc00205",
+                        "installed_by": ["subworkflows"]
+                    }
+                }
             }
         }
     }

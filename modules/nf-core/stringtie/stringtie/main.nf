@@ -59,5 +59,10 @@ process STRINGTIE_STRINGTIE {
     touch ${prefix}.gene.abundance.txt
     touch ${prefix}.coverage.gtf
     touch ${prefix}.ballgown
+
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}":
+        stringtie: \$(stringtie --version 2>&1)
+    END_VERSIONS
     """
 }

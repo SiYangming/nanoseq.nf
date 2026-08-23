@@ -1,0 +1,31 @@
+{
+    "gtf2bed - gtf": {
+        "content": [
+            {
+                "0": [
+                    [
+                        "chr22_23800000-23980000.bed:md5,a935b4fa4a52c0b89644ee8bfcc7b0c2",
+                        "chr22_23800000-23980000.fa;chr22_23800000-23980000.gtf"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d04d815c224b980b6f3818d4b2fd4fe3"
+                ],
+                "gtf_bed": [
+                    [
+                        "chr22_23800000-23980000.bed:md5,a935b4fa4a52c0b89644ee8bfcc7b0c2",
+                        "chr22_23800000-23980000.fa;chr22_23800000-23980000.gtf"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d04d815c224b980b6f3818d4b2fd4fe3"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T23:07:35.0183",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

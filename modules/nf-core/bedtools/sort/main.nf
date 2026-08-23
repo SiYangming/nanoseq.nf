@@ -45,5 +45,10 @@ process BEDTOOLS_SORT {
     extension = task.ext.suffix ?: intervals.extension
     """
     touch ${prefix}.${extension}
+
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}":
+        bedtools: \$(bedtools --version | sed -e "s/bedtools v//g")
+    END_VERSIONS
     """
 }

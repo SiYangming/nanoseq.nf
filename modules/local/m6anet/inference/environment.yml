@@ -1,0 +1,6 @@
+name: m6anet_inference
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies: []

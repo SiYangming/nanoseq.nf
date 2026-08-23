@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: flair_bam2bed_identify_collapse
+description: FLAIR isoform-collapse backend (BAM to BED12, annotate gene/isoform, collapse consensus isoforms)
+keywords:
+  - flair
+  - isoform
+  - collapse
+  - long-read
+components:
+  - bedtools/bamtobed
+  - local/flair/identify_gene_isoform
+  - local/flair/collapse
+input:
+  - ch_bam:
+      description: |
+        genome-aligned BAM with index
+        Structure: [ val(meta), bam, bai ]
+  - ch_genome:
+      description: |
+        reference genome fasta
+        Structure: [ val(meta), genome ]
+  - ch_gtf:
+      description: |
+        reference annotation GTF
+        Structure: [ val(meta), gtf ]
+  - ch_reads:
+      description: |
+        input reads fastq
+        Structure: [ val(meta), reads ]
+output:
+  - isoforms_bed:
+      description: |
+        collapsed consensus isoforms in BED format
+        Structure: [ val(meta), bed ]
+  - isoforms_gtf:
+      description: |
+        collapsed consensus isoforms in GTF format
+        Structure: [ val(meta), gtf ]
+  - isoforms_fa:
+      description: |
+        collapsed consensus isoforms in FASTA format
+        Structure: [ val(meta), fasta ]
+  - versions:
+      description: |
+        software versions
+        Structure: [ path(versions.yml) ]
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

@@ -1,0 +1,65 @@
+{
+    "bam_sort_index_samtools - sorted bam": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        [
+                            
+                        ],
+                        false,
+                        "pacbio_reads_30x.bam:md5,b7690b859fcf266f835abde537ea0881",
+                        "pacbio_reads_30x.bam.bai:md5,4d8f6e60f02d1784973bdaad81d6bcd6"
+                    ]
+                ],
+                "1": [
+                    [
+                        "test.stats:md5,99dd7a86ae0849e95e5466ccdd149401",
+                        "test.idxstats:md5,5fe64ecc79303fbdff39e6a2ae5ca750",
+                        "test.flagstat:md5,3c982404091ce4c049e3bfa20b0744dd"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,865997b53bef6b665224155f2998eee5",
+                    "versions.yml:md5,ce038c4450f071811789750599cff4d7",
+                    "versions.yml:md5,de762a1400473adffbad1fd908bdcb76"
+                ],
+                "samtools_versions": [
+                    "versions.yml:md5,865997b53bef6b665224155f2998eee5",
+                    "versions.yml:md5,ce038c4450f071811789750599cff4d7",
+                    "versions.yml:md5,de762a1400473adffbad1fd908bdcb76"
+                ],
+                "sortbam": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        [
+                            
+                        ],
+                        false,
+                        "pacbio_reads_30x.bam:md5,b7690b859fcf266f835abde537ea0881",
+                        "pacbio_reads_30x.bam.bai:md5,4d8f6e60f02d1784973bdaad81d6bcd6"
+                    ]
+                ],
+                "sortbam_stats_multiqc": [
+                    [
+                        "test.stats:md5,99dd7a86ae0849e95e5466ccdd149401",
+                        "test.idxstats:md5,5fe64ecc79303fbdff39e6a2ae5ca750",
+                        "test.flagstat:md5,3c982404091ce4c049e3bfa20b0744dd"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-08-22T00:06:33.331847",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

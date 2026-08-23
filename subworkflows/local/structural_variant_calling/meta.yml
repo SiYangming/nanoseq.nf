@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: structural_variant_calling
+description: Call structural variants with sniffles and cutesv
+keywords:
+  - sniffles
+  - cutesv
+  - structural-variant
+  - variant-calling
+components:
+  - sniffles
+  - cutesv
+  - bcftools/sort
+  - tabix/bgzip
+  - tabix/tabix
+input:
+  - ch_input_1:
+      description: |
+        ch_view_sortbam: [ meta, sizes, is_transcripts, bam, bai ]
+  - ch_input_2:
+      description: |
+        ch_fasta: fasta paths
+  - ch_input_3:
+      description: |
+        _ch_fai: fai paths
+output:
+  - ch_sv_calls_vcf:
+      description: |
+        structural variant VCF
+  - ch_sv_calls_tbi:
+      description: |
+        VCF index
+  - ch_versions:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

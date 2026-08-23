@@ -1,0 +1,14 @@
+{
+    "get_nanolyse_fasta - stub": {
+        "content": [
+            [
+                "versions.yml:md5,3994bbfb032bbfcff2daf3f4569eaf6b"
+            ]
+        ],
+        "timestamp": "2026-08-21T23:20:09.983583",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -1,0 +1,56 @@
+name: nanopolish
+description: Index FAST5 files and perform eventalign with nanopolish
+keywords:
+  - nanopolish
+  - eventalign
+  - rna modification
+tools:
+  - nanopolish:
+      description: Signal-level algorithms for nanopore sequencing data
+      homepage: https://github.com/jts/nanopolish
+      documentation: https://nanopolish.readthedocs.io/en/latest/
+      licence: ["MPL-2.0"]
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information (e.g. [ id:'test' ])
+    - genome:
+        type: file
+        description: Reference FASTA file
+        pattern: "*.{fasta,fa}"
+    - gtf:
+        type: file
+        description: Reference annotation GTF file
+        pattern: "*.{gtf}"
+    - fast5:
+        type: file
+        description: FAST5 files directory
+        pattern: "*.{fast5}"
+    - fastq:
+        type: file
+        description: Input FASTQ file
+        pattern: "*.{fastq.gz,fastq}"
+    - bam:
+        type: file
+        description: Sorted BAM file
+        pattern: "*.{bam}"
+    - bai:
+        type: file
+        description: BAM index file
+        pattern: "*.{bai}"
+output:
+  - nanopolish_outputs:
+      - meta:
+          type: map
+      - "*eventalign.txt":
+          type: file
+          description: Eventalign output
+      - "*summary.txt":
+          type: file
+          description: Eventalign summary
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

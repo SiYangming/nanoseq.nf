@@ -1,0 +1,14 @@
+{
+    "get_jaffal_ref - stub": {
+        "content": [
+            [
+                "versions.yml:md5,b4fdd84db9ef57b375b4745d7acfc688"
+            ]
+        ],
+        "timestamp": "2026-08-21T23:20:20.212178",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

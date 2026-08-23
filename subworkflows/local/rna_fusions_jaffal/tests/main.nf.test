@@ -1,0 +1,38 @@
+nextflow_workflow {
+
+    name "Test Workflow RNA_FUSIONS_JAFFAL"
+    script "../main.nf"
+    workflow "RNA_FUSIONS_JAFFAL"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/rna_fusions_jaffal"
+    tag "get_jaffal_ref"
+    tag "jaffal"
+    tag "untar"
+
+    test("rna_fusions_jaffal - stub") {
+
+        options "-stub"
+
+        config "./nextflow.config"
+
+        when {
+            workflow {
+                """
+                input[0] = Channel.of([
+                    [ id:'test' ],
+                    file("\${projectDir}/modules/local/flair/testdata/basic.reads.fa", checkIfExists: true)
+                ])
+                input[1] = null
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out.jaffal_fastq, workflow.out.versions).match() }
+            )
+        }
+    }
+}

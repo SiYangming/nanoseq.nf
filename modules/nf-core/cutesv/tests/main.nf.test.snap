@@ -1,0 +1,54 @@
+{
+    "sarscov2 - bam - fasta - stub": {
+        "content": [
+            {
+                "vcf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.vcf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_cutesv": [
+                    [
+                        "CUTESV",
+                        "cuteSV",
+                        "2.0.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-05-11T17:00:33.986735558",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.03.2"
+        }
+    },
+    "sarscov2 - bam - fasta": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "VcfFile [chromosomes=[], sampleCount=1, variantCount=0, phased=true, phasedAutodetect=true]"
+                ]
+            ],
+            {
+                "versions_cutesv": [
+                    [
+                        "CUTESV",
+                        "cuteSV",
+                        "2.0.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-05-11T17:00:24.835797582",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.03.2"
+        }
+    }
+}

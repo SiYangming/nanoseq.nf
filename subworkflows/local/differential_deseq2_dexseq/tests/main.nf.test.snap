@@ -1,0 +1,37 @@
+{
+    "differential_deseq2_dexseq - counts": {
+        "content": [
+            {
+                "0": [
+                    "deseq2.results.txt:md5,59220bd0644857f7eafc4e56bcec1bdf"
+                ],
+                "1": [
+                    "dexseq.results.txt:md5,50f43ab2c49a0c6193d1120fdb825461"
+                ],
+                "2": [
+                    "versions.yml:md5,708cc9595f1eeab0591176aca5af04e9"
+                ],
+                "3": [
+                    "versions.yml:md5,a14b65bfd39287347dc6a5b48bcbe840"
+                ],
+                "ch_deseq2_txt": [
+                    "deseq2.results.txt:md5,59220bd0644857f7eafc4e56bcec1bdf"
+                ],
+                "ch_dexseq_txt": [
+                    "dexseq.results.txt:md5,50f43ab2c49a0c6193d1120fdb825461"
+                ],
+                "deseq2_version": [
+                    "versions.yml:md5,708cc9595f1eeab0591176aca5af04e9"
+                ],
+                "dexseq_version": [
+                    "versions.yml:md5,a14b65bfd39287347dc6a5b48bcbe840"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-22T00:08:05.39035",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -38,5 +38,10 @@ process UCSC_BEDGRAPHTOBIGWIG {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     touch ${prefix}.bigWig
+
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}":
+        ucsc_bedgraphtobigwig: 482
+    END_VERSIONS
     """
 }

@@ -1,0 +1,29 @@
+name: samplesheet_check
+description: Validate the input samplesheet with the bundled check_samplesheet.py script
+keywords:
+  - samplesheet
+  - validation
+tools:
+  - python:
+      description: Programming language used by the bundled check_samplesheet.py script
+      homepage: https://www.python.org/
+      licence: ["PSF-2.0"]
+input:
+  - - samplesheet:
+        type: file
+        description: Input samplesheet CSV file
+        pattern: "*.{csv}"
+    - input_path:
+        type: string
+        description: Path to input files used for local RNA modification tests
+output:
+  - csv:
+      - "*.csv":
+          type: file
+          description: Validated samplesheet CSV file
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

@@ -1,0 +1,37 @@
+{
+    "bambu - bam": {
+        "content": [
+            {
+                "0": [
+                    "counts_gene.txt:md5,f9ff0ed8ca3172df6ee82d1908cc77a8"
+                ],
+                "1": [
+                    "counts_transcript.txt:md5,1cbfb039c40be81f5ba67fa6a7cb06d1"
+                ],
+                "2": [
+                    "extended_annotations.gtf:md5,3b4bcafcb2310554cb5f0b2044cbd340"
+                ],
+                "3": [
+                    "versions.yml:md5,c2f1aa9b4db1ed05976d3ae2eb4d3c2f"
+                ],
+                "ch_gene_counts": [
+                    "counts_gene.txt:md5,f9ff0ed8ca3172df6ee82d1908cc77a8"
+                ],
+                "ch_transcript_counts": [
+                    "counts_transcript.txt:md5,1cbfb039c40be81f5ba67fa6a7cb06d1"
+                ],
+                "extended_gtf": [
+                    "extended_annotations.gtf:md5,3b4bcafcb2310554cb5f0b2044cbd340"
+                ],
+                "versions": [
+                    "versions.yml:md5,c2f1aa9b4db1ed05976d3ae2eb4d3c2f"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T23:00:23.326114",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

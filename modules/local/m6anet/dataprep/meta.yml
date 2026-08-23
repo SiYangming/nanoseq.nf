@@ -1,0 +1,45 @@
+name: m6anet
+description: Prepare eventalign data for m6anet RNA modification inference
+keywords:
+  - rna modification
+  - m6a
+  - dataprep
+tools:
+  - m6anet:
+      description: Detection of m6A modifications from nanopore direct RNA sequencing
+      homepage: https://github.com/GoekeLab/m6anet
+      documentation: https://github.com/GoekeLab/m6anet/wiki
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information (e.g. [ id:'test' ])
+    - genome:
+        type: file
+        description: Reference FASTA file
+        pattern: "*.{fasta,fa}"
+    - gtf:
+        type: file
+        description: Reference annotation GTF file
+        pattern: "*.{gtf}"
+    - eventalign:
+        type: file
+        description: Eventalign file from nanopolish
+        pattern: "*.{txt,eventalign}"
+    - nanopolish_summary:
+        type: file
+        description: Nanopolish summary file
+        pattern: "*summary.txt"
+output:
+  - dataprep_outputs:
+      - meta:
+          type: map
+      - "$meta.id":
+          type: directory
+          description: Directory with m6anet dataprep outputs
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

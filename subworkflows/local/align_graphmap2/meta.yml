@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: align_graphmap2
+description: Index the reference genome and align reads using GraphMap2
+keywords:
+  - graphmap2
+  - align
+  - index
+components:
+  - graphmap2/index
+  - graphmap2/align
+input:
+  - ch_input_1:
+      description: |
+        ch_fasta_index: [ fasta, sizes, gtf, bed, is_transcripts, annotation_str ]
+  - ch_input_2:
+      description: |
+        ch_fastq: [ meta, fastq, fasta, gtf, is_transcripts, annotation_str ]
+output:
+  - ch_index:
+      description: |
+        indexed reference
+  - graphmap2_version:
+      description: |
+        software versions
+  - ch_align_sam:
+      description: |
+        [ meta, sizes, is_transcripts, sam ]
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

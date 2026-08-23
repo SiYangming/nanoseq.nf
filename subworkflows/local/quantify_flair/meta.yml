@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: quantify_flair
+description: Quantify transcript isoforms with FLAIR (transcriptome, combine, quantify)
+keywords:
+  - flair
+  - transcriptome
+  - quantify
+  - isoform
+components:
+  - local/flair/transcriptome
+  - local/flair/combine
+  - local/flair/quantify
+input:
+  - ch_input_1:
+      description: |
+        ch_bam: [ meta, bam, bai ]
+  - ch_input_2:
+      description: |
+        ch_fasta: [ meta, fasta ]
+  - ch_input_3:
+      description: |
+        ch_gtf: [ meta, gtf ]
+  - ch_input_4:
+      description: |
+        ch_reads: [ meta, reads ]
+output:
+  - isoforms_bed:
+      description: |
+        per-sample isoforms BED
+  - isoforms_gtf:
+      description: |
+        per-sample isoforms GTF
+  - isoforms_fa:
+      description: |
+        per-sample isoforms FASTA
+  - combined_bed:
+      description: |
+        combined isoforms BED
+  - combined_fa:
+      description: |
+        combined isoforms FASTA
+  - transcript_counts:
+      description: |
+        per-sample counts
+  - transcript_tpm:
+      description: |
+        per-sample TPM
+  - versions:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

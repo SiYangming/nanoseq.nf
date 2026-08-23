@@ -1,0 +1,39 @@
+{
+    "xpore_dataprep - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,f3bd49977c1a04bf8083ea3e07d6e981"
+                ],
+                "dataprep_outputs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,f3bd49977c1a04bf8083ea3e07d6e981"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T22:54:37.546148",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

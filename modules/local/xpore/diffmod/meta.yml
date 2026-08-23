@@ -1,0 +1,27 @@
+name: xpore
+description: Differential RNA modification analysis with xpore diffmod
+keywords:
+  - rna modification
+  - xpore
+  - differential
+tools:
+  - xpore:
+      description: Probabilistic model for detecting RNA modifications from nanopore direct RNA sequencing
+      homepage: https://github.com/GoekeLab/xpore
+      documentation: https://xpore.readthedocs.io/en/latest/
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - dataprep_dirs:
+        type: string
+        description: List of xpore dataprep output directories
+output:
+  - diffmod_outputs:
+      - "diffmod*":
+          type: file
+          description: xpore diffmod outputs
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

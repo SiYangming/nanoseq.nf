@@ -89,6 +89,28 @@ nextflow run . -profile test_nodx_stringtie_local,docker -resume --outdir result
 
 Replace `docker` with your container engine (`singularity`, `podman`, `conda`, ...) as needed. The corresponding samplesheets live in [`samplesheets/`](samplesheets/) (`test_nobc_nodx_flair_local.csv`, `test_nobc_nodx_stringtie_local.csv`) and the profiles in [`conf/`](conf/) (`test_nodx_flair_local.config`, `test_nodx_stringtie_local.config`). See [`testdatasets/README.md`](testdatasets/README.md) for more details on the bundled data.
 
+### Module tests (nf-test)
+
+Every module under [`modules/local/`](modules/local/) follows the nf-core module structure (`{tool}/{process}/main.nf` + `meta.yml` + `environment.yml`) and ships an nf-test suite (`tests/main.nf.test` + snapshot). Run all module tests with:
+
+```bash
+nf-test test modules/local/ --update-snapshot   # first run to generate snapshots
+nf-test test modules/local/                     # subsequent runs
+```
+
+Test data for the local modules is bundled under each module's `tests/testdata/` (extracted from real pipeline runs under `results/`); modules that require network downloads or GPU (`get_jaffal_ref`, `get_nanolyse_fasta`, `get_test_data`, `jaffal`, `pepper_margin_deepvariant`, `nanopolish`, `xpore`, `m6anet`) ship stub-based tests.
+
+### Subworkflow tests (nf-test)
+
+Every subworkflow under [`subworkflows/local/`](subworkflows/local/) follows the nf-core subworkflow structure (`{name}/main.nf` + `meta.yml`) and ships an nf-test suite (`tests/main.nf.test` + snapshot). The official nf-core subworkflows live under [`subworkflows/nf-core/`](subworkflows/nf-core/) (currently `bam_stats_samtools`, registered in `modules.json`). Run all subworkflow tests with:
+
+```bash
+nf-test test subworkflows/local/ --update-snapshot   # first run to generate snapshots
+nf-test test subworkflows/local/                     # subsequent runs
+```
+
+Subworkflow tests reuse the bundled `testdatasets/` and module test data; network/GPU dependent subworkflows (`rna_fusions_jaffal`, `rna_modifications_xpore_m6anet`, `quantify_flair`, ...) use stub-based tests.
+
 ## Documentation
 
 The nf-core/nanoseq pipeline comes with documentation about the pipeline [usage](https://nf-co.re/nanoseq/usage), [parameters](https://nf-co.re/nanoseq/parameters) and [output](https://nf-co.re/nanoseq/output).

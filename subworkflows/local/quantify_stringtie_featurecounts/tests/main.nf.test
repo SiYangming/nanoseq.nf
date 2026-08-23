@@ -1,0 +1,41 @@
+nextflow_workflow {
+
+    name "Test Workflow QUANTIFY_STRINGTIE_FEATURECOUNTS"
+    script "../main.nf"
+    workflow "QUANTIFY_STRINGTIE_FEATURECOUNTS"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/quantify_stringtie_featurecounts"
+    tag "stringtie/stringtie"
+    tag "stringtie/merge"
+    tag "subread/featurecounts"
+
+    test("quantify_stringtie_featurecounts - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def fasta = file("\${projectDir}/testdatasets/reference/chr22_23800000-23980000.fa", checkIfExists: true)
+                def gtf = file("\${projectDir}/testdatasets/reference/chr22_23800000-23980000.gtf", checkIfExists: true)
+                def bam = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam", checkIfExists: true)
+                def bai = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam.bai", checkIfExists: true)
+                input[0] = Channel.of([
+                    [ id:'test' ], '', fasta, gtf
+                ])
+                input[1] = Channel.of([
+                    [ id:'test' ], bam
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

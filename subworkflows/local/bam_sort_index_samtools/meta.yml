@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: bam_sort_index_samtools
+description: Convert SAM to BAM, sort, index and run samtools stats, flagstat and idxstats
+keywords:
+  - samtools
+  - view
+  - sort
+  - index
+  - stats
+  - flagstat
+  - idxstats
+components:
+  - samtools/view
+  - samtools/sort
+  - samtools/index
+  - bam_stats_samtools
+input:
+  - ch_input_1:
+      description: |
+        ch_sam: [ meta, sizes, is_transcripts, sam ] or [ meta, sizes, is_transcripts, bam, bai ]
+  - ch_input_2:
+      description: |
+        call_variants: val
+  - ch_input_3:
+      description: |
+        ch_fasta: [ meta, fasta ]
+  - ch_input_4:
+      description: |
+        sorted_bam_input: val (true when input is already sorted+indexed BAM)
+output:
+  - sortbam:
+      description: |
+        [ meta, sizes, is_transcripts, bam, bai ]
+  - sortbam_stats_multiqc:
+      description: |
+        [ stats, idxstats, flagstat ]
+  - samtools_versions:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

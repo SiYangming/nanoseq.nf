@@ -1,0 +1,31 @@
+nextflow_process {
+
+    name "Test Process BAM_RENAME"
+    script "../main.nf"
+    process "BAM_RENAME"
+
+    tag "modules"
+    tag "modules_nanoseq"
+    tag "bam_rename"
+
+    test("bam_rename - bam") {
+
+        when {
+            process {
+                """
+                def bam = file("\${projectDir}/modules/local/bam_rename/tests/testdata/input.bam", checkIfExists: true)
+                input[0] = [ [ id:'test' ], bam ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

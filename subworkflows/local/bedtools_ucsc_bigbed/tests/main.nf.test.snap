@@ -1,0 +1,43 @@
+{
+    "bedtools_ucsc_bigbed - stub": {
+        "content": [
+            {
+                "0": [
+                    "versions.yml:md5,b8c5332e1b503b583a2efe51c94bde8c"
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.bigBed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,30d2ecbfa6bb05429ef8c96ddf271d4b"
+                ],
+                "bed12tobigbed_version": [
+                    "versions.yml:md5,30d2ecbfa6bb05429ef8c96ddf271d4b"
+                ],
+                "bedtools_version": [
+                    "versions.yml:md5,b8c5332e1b503b583a2efe51c94bde8c"
+                ],
+                "ch_bigbed": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.bigBed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-08-22T08:02:44.99137",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

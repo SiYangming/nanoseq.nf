@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: input_check
+description: Validate the pipeline samplesheet
+keywords:
+  - samplesheet
+  - check
+  - validation
+components:
+  - local/samplesheet_check
+input:
+  - ch_input_1:
+      description: |
+        samplesheet: path to samplesheet
+  - ch_input_2:
+      description: |
+        input_path: pipeline input path
+output:
+  - validated samplesheet entries:
+      description: |
+        validated samplesheet entries
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

@@ -1,0 +1,25 @@
+{
+    "xpore_diffmod - stub": {
+        "content": [
+            {
+                "0": [
+                    "diffmod.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "1": [
+                    "versions.yml:md5,7c2a8658c74593fd6350ae25015c187b"
+                ],
+                "diffmod_outputs": [
+                    "diffmod.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "versions": [
+                    "versions.yml:md5,7c2a8658c74593fd6350ae25015c187b"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T22:54:55.041269",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

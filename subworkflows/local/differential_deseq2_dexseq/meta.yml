@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: differential_deseq2_dexseq
+description: Differential expression (DESeq2) and differential exon usage (DEXSeq) analysis
+keywords:
+  - deseq2
+  - dexseq
+  - differential
+  - expression
+components:
+  - local/deseq2
+  - local/dexseq
+input:
+  - ch_input_1:
+      description: |
+        ch_gene_counts: [ meta, gene counts ]
+  - ch_input_2:
+      description: |
+        ch_transcript_counts: [ meta, transcript counts ]
+output:
+  - ch_deseq2_txt:
+      description: |
+        DESeq2 results
+  - ch_dexseq_txt:
+      description: |
+        DEXSeq results
+  - deseq2_version:
+      description: |
+        software versions
+  - dexseq_version:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

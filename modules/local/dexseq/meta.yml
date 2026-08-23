@@ -1,0 +1,28 @@
+name: dexseq
+description: Differential exon usage analysis with DEXSeq
+keywords:
+  - differential exon usage
+  - rna-seq
+  - dexseq
+tools:
+  - bioconductor-dexseq:
+      description: Inference of differential exon usage in RNA-Seq
+      homepage: https://bioconductor.org/packages/release/bioc/html/DEXSeq.html
+      documentation: https://bioconductor.org/packages/release/bioc/html/DEXSeq.html
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - counts:
+        type: file
+        description: Transcript-level counts file from featureCounts or bambu
+        pattern: "*.{txt,tsv}"
+output:
+  - dexseq_txt:
+      - "*.txt":
+          type: file
+          description: DEXSeq differential exon usage results
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

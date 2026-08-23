@@ -42,5 +42,10 @@ process UCSC_BEDTOBIGBED {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     touch ${prefix}.bigBed
+
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}":
+        ucsc_bedtobigbed: 482
+    END_VERSIONS
     """
 }

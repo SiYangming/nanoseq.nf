@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: bedtools_ucsc_bigwig
+description: Generate coverage BigWig from aligned BAM using bedtools and UCSC tools
+keywords:
+  - bedtools
+  - genomecov
+  - ucsc
+  - bedgraphtobigwig
+  - bigwig
+components:
+  - bedtools/genomecov
+  - ucsc/bedgraphtobigwig
+input:
+  - ch_input_1:
+      description: |
+        ch_sortbam: [ meta, sizes, is_transcripts, bam, bai ]
+output:
+  - ch_bigwig:
+      description: |
+        bigWig file
+  - bedtools_version:
+      description: |
+        software versions
+  - bedgraphtobigwig_version:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

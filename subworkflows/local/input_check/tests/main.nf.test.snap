@@ -1,0 +1,39 @@
+{
+    "input_check - csv": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "K562_R1"
+                        },
+                        "",
+                        "chr22_23800000-23980000.fa:md5,7a08fe5827efcb3a303d6a47926e20bf",
+                        "chr22_23800000-23980000.gtf:md5,4e68456bda76c12d95e4cd9f9f13359d",
+                        false,
+                        "/Users/siyangming/nextflow_nf_core/nanoseq.nf/testdatasets/reference/chr22_23800000-23980000.fa;/Users/siyangming/nextflow_nf_core/nanoseq.nf/testdatasets/reference/chr22_23800000-23980000.gtf",
+                        "K562_directcDNA_replicate1.fastq.gz:md5,1c056ec0231d254daee6cf1507063368",
+                        ""
+                    ],
+                    [
+                        {
+                            "id": "MCF7_R1"
+                        },
+                        "",
+                        "chr22_23800000-23980000.fa:md5,7a08fe5827efcb3a303d6a47926e20bf",
+                        "chr22_23800000-23980000.gtf:md5,4e68456bda76c12d95e4cd9f9f13359d",
+                        false,
+                        "/Users/siyangming/nextflow_nf_core/nanoseq.nf/testdatasets/reference/chr22_23800000-23980000.fa;/Users/siyangming/nextflow_nf_core/nanoseq.nf/testdatasets/reference/chr22_23800000-23980000.gtf",
+                        "MCF7_directcDNA_replicate1.fastq.gz:md5,4ddb3deb14d14a0f76b9c8c10ede96c0",
+                        ""
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-08-22T00:17:53.000022",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

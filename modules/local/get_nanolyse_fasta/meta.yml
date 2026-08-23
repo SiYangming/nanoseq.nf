@@ -1,0 +1,22 @@
+name: get_nanolyse_fasta
+description: Download the lambda FASTA reference used by NanoLyse
+keywords:
+  - nanolyse
+  - lambda
+  - reference
+tools:
+  - curl:
+      description: Command line tool for transferring data with URL syntax
+      homepage: https://curl.se/
+      licence: ["MIT"]
+output:
+  - ch_nanolyse_fasta:
+      - "*fasta.gz":
+          type: file
+          description: Lambda reference FASTA archive
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

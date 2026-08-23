@@ -1,0 +1,35 @@
+{
+    "m6anet_inference - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ],
+                        "versions.yml:md5,7e3634af8869374dcc9927f53fb8cb0f"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,7e3634af8869374dcc9927f53fb8cb0f"
+                ],
+                "m6anet_outputs": [
+                    [
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ],
+                        "versions.yml:md5,7e3634af8869374dcc9927f53fb8cb0f"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7e3634af8869374dcc9927f53fb8cb0f"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T22:54:20.017575",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

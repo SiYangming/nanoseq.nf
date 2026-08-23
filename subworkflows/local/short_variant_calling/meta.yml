@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: short_variant_calling
+description: Call short variants with medaka, deepvariant and pepper_margin_deepvariant
+keywords:
+  - medaka
+  - deepvariant
+  - pepper
+  - variant-calling
+  - short-variant
+components:
+  - local/medaka/variant
+  - deepvariant/rundeepvariant
+  - local/pepper_margin_deepvariant
+  - tabix/bgzip
+  - tabix/tabix
+input:
+  - ch_input_1:
+      description: |
+        ch_view_sortbam: [ meta, sizes, is_transcripts, bam, bai ]
+  - ch_input_2:
+      description: |
+        ch_fasta: fasta paths
+  - ch_input_3:
+      description: |
+        ch_fai: fai paths
+output:
+  - ch_short_calls_vcf:
+      description: |
+        variant VCF
+  - ch_short_calls_vcf_tbi:
+      description: |
+        VCF index
+  - ch_short_calls_gvcf:
+      description: |
+        gVCF
+  - ch_short_calls_gvcf_tbi:
+      description: |
+        gVCF index
+  - ch_versions:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

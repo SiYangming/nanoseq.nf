@@ -1,0 +1,25 @@
+name: get_test_data
+description: Clone the nf-core test-datasets repository for pipeline testing
+keywords:
+  - test
+  - dataset
+tools:
+  - git:
+      description: Distributed version control system
+      homepage: https://git-scm.com/
+      licence: ["GPL-2.0-only"]
+output:
+  - ch_input_fast5s_path:
+      - "test-datasets/fast5/*/*":
+          type: directory
+          description: Test FAST5 files
+  - ch_input_dir_path:
+      - "test-datasets/modification_fast5_fastq/":
+          type: directory
+          description: Test FAST5/FASTQ directory for RNA modification analysis
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

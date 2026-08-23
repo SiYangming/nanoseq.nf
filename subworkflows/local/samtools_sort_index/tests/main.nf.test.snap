@@ -1,0 +1,41 @@
+{
+    "samtools_sort_index - bam": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.sorted.bam:md5,9e5b34643388ec7bb1fe1204c732bff2",
+                        "test.sorted.bam.bai:md5,de4b6cefa3fa88ded5c2f063b12d207d"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,08c7b5d86332cd7263e88f678cbcd348",
+                    "versions.yml:md5,80464e5f62a0787fc5dc06881650e5b9"
+                ],
+                "bam_bai": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.sorted.bam:md5,9e5b34643388ec7bb1fe1204c732bff2",
+                        "test.sorted.bam.bai:md5,de4b6cefa3fa88ded5c2f063b12d207d"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,08c7b5d86332cd7263e88f678cbcd348",
+                    "versions.yml:md5,80464e5f62a0787fc5dc06881650e5b9"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-22T00:04:18.052443",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

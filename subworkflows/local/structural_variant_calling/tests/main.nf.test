@@ -1,0 +1,42 @@
+nextflow_workflow {
+
+    name "Test Workflow STRUCTURAL_VARIANT_CALLING"
+    script "../main.nf"
+    workflow "STRUCTURAL_VARIANT_CALLING"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/structural_variant_calling"
+    tag "sniffles"
+    tag "cutesv"
+
+    test("structural_variant_calling - sniffles stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                structural_variant_caller = 'sniffles'
+            }
+            workflow {
+                """
+                def bam = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam", checkIfExists: true)
+                def bai = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam.bai", checkIfExists: true)
+                def sizes = file("\${projectDir}/modules/local/pepper_margin_deepvariant/tests/testdata/genome.sizes", checkIfExists: true)
+                def fasta = file("\${projectDir}/modules/local/longshot/testdata/genome.fa", checkIfExists: true)
+                input[0] = Channel.of([
+                    [ id:'test' ], sizes, false, bam, bai
+                ])
+                input[1] = Channel.of(fasta)
+                input[2] = Channel.of([])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

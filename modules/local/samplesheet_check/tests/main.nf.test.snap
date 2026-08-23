@@ -1,0 +1,25 @@
+{
+    "samplesheet_check - csv": {
+        "content": [
+            {
+                "0": [
+                    "samplesheet.valid.csv:md5,c622ed3505ebd26b5461266c39f7df39"
+                ],
+                "1": [
+                    "versions.yml:md5,adc2d0d3c8cd6580c3c6e933944fe957"
+                ],
+                "csv": [
+                    "samplesheet.valid.csv:md5,c622ed3505ebd26b5461266c39f7df39"
+                ],
+                "versions": [
+                    "versions.yml:md5,adc2d0d3c8cd6580c3c6e933944fe957"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T21:31:52.798389",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

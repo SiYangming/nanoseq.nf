@@ -1,0 +1,39 @@
+{
+    "m6anet_dataprep - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,8b7b34258a4a45cfca8aa2521f4f296b"
+                ],
+                "dataprep_outputs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,8b7b34258a4a45cfca8aa2521f4f296b"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T22:53:58.664273",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

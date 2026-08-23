@@ -1,0 +1,61 @@
+{
+    "align_graphmap2 - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        "chr22_23800000-23980000.fa",
+                        "chr22_23800000-23980000.fa:md5,7a08fe5827efcb3a303d6a47926e20bf",
+                        "chr22_23800000-23980000.gtf:md5,4e68456bda76c12d95e4cd9f9f13359d",
+                        false,
+                        "chr22_23800000-23980000.fa.gmidx:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,923504cf25b3e106b06feb6973ba6d4f"
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            
+                        ],
+                        false,
+                        "test.sam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "ch_align_sam": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            
+                        ],
+                        false,
+                        "test.sam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "ch_index": [
+                    [
+                        "chr22_23800000-23980000.fa",
+                        "chr22_23800000-23980000.fa:md5,7a08fe5827efcb3a303d6a47926e20bf",
+                        "chr22_23800000-23980000.gtf:md5,4e68456bda76c12d95e4cd9f9f13359d",
+                        false,
+                        "chr22_23800000-23980000.fa.gmidx:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "graphmap2_version": [
+                    "versions.yml:md5,923504cf25b3e106b06feb6973ba6d4f"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-23T10:38:12.626815",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

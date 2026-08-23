@@ -1,0 +1,37 @@
+nextflow_process {
+
+    name "Test Process XPORE_DATAPREP"
+    script "../main.nf"
+    process "XPORE_DATAPREP"
+
+    tag "modules"
+    tag "modules_nanoseq"
+    tag "xpore"
+    tag "xpore/dataprep"
+
+    test("xpore_dataprep - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                def genome = file("\${projectDir}/testdatasets/reference/modification_transcriptome_subset.fa", checkIfExists: true)
+                def gtf = file("\${projectDir}/testdatasets/reference/modification_transcriptome_subset.gtf", checkIfExists: true)
+                def eventalign = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam", checkIfExists: true)
+                def summary = file("\${projectDir}/modules/local/longshot/testdata/genome.fa.fai", checkIfExists: true)
+                input[0] = [ [ id:'test' ], genome, gtf, eventalign, summary ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

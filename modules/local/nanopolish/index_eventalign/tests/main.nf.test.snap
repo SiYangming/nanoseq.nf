@@ -1,0 +1,41 @@
+{
+    "nanopolish_index_eventalign - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "modification_transcriptome_subset.fa:md5,7bd2998b32bcb53b9c67f2d36459510f",
+                        "modification_transcriptome_subset.gtf:md5,335bd0814bdde27304ac1025eac80405",
+                        "test_eventalign.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test_summary.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,4376c6c7d2d7dea405ba1f3c424c7783"
+                ],
+                "nanopolish_outputs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "modification_transcriptome_subset.fa:md5,7bd2998b32bcb53b9c67f2d36459510f",
+                        "modification_transcriptome_subset.gtf:md5,335bd0814bdde27304ac1025eac80405",
+                        "test_eventalign.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test_summary.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,4376c6c7d2d7dea405ba1f3c424c7783"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T22:53:41.398535",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

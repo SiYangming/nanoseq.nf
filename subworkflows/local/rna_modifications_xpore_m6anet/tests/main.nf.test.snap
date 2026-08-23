@@ -1,0 +1,73 @@
+{
+    "rna_modifications_xpore_m6anet - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "modification_transcriptome_subset.fa:md5,7bd2998b32bcb53b9c67f2d36459510f",
+                        "modification_transcriptome_subset.gtf:md5,335bd0814bdde27304ac1025eac80405",
+                        "test_eventalign.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test_summary.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,5e7b4ced66d48c19a055d7ed5956cae5"
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,0eeea8133a0a3e0714738951d6e5e3ea"
+                ],
+                "4": [
+                    "versions.yml:md5,71812b6bd058c17f9e03077a4a450ea9"
+                ],
+                "ch_nanopolish_outputs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "modification_transcriptome_subset.fa:md5,7bd2998b32bcb53b9c67f2d36459510f",
+                        "modification_transcriptome_subset.gtf:md5,335bd0814bdde27304ac1025eac80405",
+                        "test_eventalign.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test_summary.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "ch_xpore_dataprep_dirs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "m6anet_version": [
+                    "versions.yml:md5,71812b6bd058c17f9e03077a4a450ea9"
+                ],
+                "nanopolish_version": [
+                    "versions.yml:md5,5e7b4ced66d48c19a055d7ed5956cae5"
+                ],
+                "xpore_version": [
+                    "versions.yml:md5,0eeea8133a0a3e0714738951d6e5e3ea"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-22T00:13:59.93165",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

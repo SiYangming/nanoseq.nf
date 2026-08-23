@@ -1,0 +1,37 @@
+nextflow_workflow {
+
+    name "Test Workflow DIFFERENTIAL_DESEQ2_DEXSEQ"
+    script "../main.nf"
+    workflow "DIFFERENTIAL_DESEQ2_DEXSEQ"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/differential_deseq2_dexseq"
+    tag "deseq2"
+    tag "dexseq"
+
+    test("differential_deseq2_dexseq - counts") {
+
+        when {
+            params {
+                quantification_method = 'stringtie2'
+            }
+            workflow {
+                """
+                input[0] = Channel.of([
+                    file("\${projectDir}/modules/local/deseq2/tests/testdata/counts_gene.txt", checkIfExists: true)
+                ])
+                input[1] = Channel.of([
+                    file("\${projectDir}/modules/local/dexseq/tests/testdata/counts_transcript.txt", checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}
