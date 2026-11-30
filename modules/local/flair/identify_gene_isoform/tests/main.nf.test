@@ -1,0 +1,32 @@
+nextflow_process {
+
+    name "Test Process FLAIR_IDENTIFYGENEISOFORM"
+    script "../main.nf"
+    process "FLAIR_IDENTIFYGENEISOFORM"
+
+    tag "modules"
+    tag "flair"
+    tag "flair/identify_gene_isoform"
+
+    test("identify_gene_isoform - bed, gtf") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test', single_end:false ],
+                             file("\${projectDir}/modules/local/flair/testdata/partition-test.bed", checkIfExists: true) ]
+                input[1] = [ [ id:'genome' ],
+                             file("\${projectDir}/modules/local/flair/testdata/basic.annotation.gtf", checkIfExists: true) ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+}

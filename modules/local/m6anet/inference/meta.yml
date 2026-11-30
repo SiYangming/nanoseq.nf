@@ -1,0 +1,30 @@
+name: m6anet
+description: Run m6anet inference to detect m6A modifications
+keywords:
+  - rna modification
+  - m6a
+  - inference
+tools:
+  - m6anet:
+      description: Detection of m6A modifications from nanopore direct RNA sequencing
+      homepage: https://github.com/GoekeLab/m6anet
+      documentation: https://github.com/GoekeLab/m6anet/wiki
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information (e.g. [ id:'test' ])
+    - input_dir:
+        type: directory
+        description: Directory with m6anet dataprep outputs
+output:
+  - m6anet_outputs:
+      - "*":
+          type: file
+          description: m6anet inference outputs
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

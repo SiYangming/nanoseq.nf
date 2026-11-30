@@ -3,9 +3,11 @@ process FLAIR_DIFFEXP {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
+    // flair diffExp requires R + DESeq2/DRIMSeq/stageR/apeglm, which are not present in the
+    // base biocontainers image. Use the project image built on the official FLAIR Docker image.
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
         'https://depot.galaxyproject.org/singularity/flair:3.0.1--pyhdfd78af_0' :
-        'quay.io/biocontainers/flair:3.0.1--pyhdfd78af_0' }"
+        'quay.io/bioinfortools/flair:3.0.1' }"
 
     input:
     tuple val(meta), path(counts)

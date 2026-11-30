@@ -1,0 +1,22 @@
+name: get_jaffal_ref
+description: Download the JAFFAL reference database
+keywords:
+  - jaffal
+  - fusion
+  - reference
+tools:
+  - curl:
+      description: Command line tool for transferring data with URL syntax
+      homepage: https://curl.se/
+      licence: ["MIT"]
+output:
+  - ch_jaffal_ref:
+      - for_jaffal.tar.gz:
+          type: file
+          description: JAFFAL reference database archive
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

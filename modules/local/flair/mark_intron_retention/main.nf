@@ -25,6 +25,8 @@ process FLAIR_MARKINTRONRETENTION {
         $bed \\
         ${prefix}_isoforms.bed \\
         ${prefix}_introns.txt
+    # sort the intron list for deterministic output (the script iterates over a set)
+    sort -o ${prefix}_introns.txt ${prefix}_introns.txt
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

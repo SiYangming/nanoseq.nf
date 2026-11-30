@@ -70,10 +70,10 @@ while (<IN>) {
 }
 
 for $id (
-    # sort by chr then pos
+    # sort by chr then pos, with id as tie-breaker for deterministic output
     sort {
         $trans{$a}->[0] eq $trans{$b}->[0] ?
-        $trans{$a}->[3] <=> $trans{$b}->[3] :
+        ($trans{$a}->[3] <=> $trans{$b}->[3] || $a cmp $b) :
         $trans{$a}->[0] cmp $trans{$b}->[0]
     } (keys(%trans)) ) {
         my ($chr, undef, undef, undef, undef, undef, $dir, undef, $attr, undef, $cds, $cde) = @{$trans{$id}};

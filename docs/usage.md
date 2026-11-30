@@ -128,6 +128,33 @@ nextflow run nf-core/nanoseq \
     -profile <docker/singularity/institute>
 ```
 
+### Transcript reconstruction and quantification with FLAIR
+
+FLAIR can be used as the transcript reconstruction and quantification method (instead of bambu or StringTie2). FLAIR reconstructs isoforms directly from the genome-aligned BAM with `flair transcriptome`, and quantifies isoform expression per sample with `flair quantify`:
+
+```bash
+nextflow run nf-core/nanoseq \
+    --input samplesheet.csv \
+    --protocol directRNA \
+    --skip_demultiplexing \
+    --quantification_method flair \
+    -profile <docker/singularity/institute>
+```
+
+To additionally run SNV calling with _Longshot_ and isoform-level variant calling with `flair variants` on the reconstructed FLAIR transcriptome, enable `--run_flair_variants`:
+
+```bash
+nextflow run nf-core/nanoseq \
+    --input samplesheet.csv \
+    --protocol directRNA \
+    --skip_demultiplexing \
+    --quantification_method flair \
+    --run_flair_variants \
+    -profile <docker/singularity/institute>
+```
+
+By default (`--reuse_minimap2_bam true`), the genome-aligned BAM produced in the alignment step is reused for Longshot; set `--reuse_minimap2_bam false` to run minimap2 again inside the FLAIR variants subworkflow. Additional arguments can be passed to the FLAIR processes with `--flair_extra_args`.
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

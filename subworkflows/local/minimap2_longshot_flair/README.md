@@ -1,36 +1,37 @@
 # minimap2_longshot_flair
 
-A subworkflow to align long reads with Minimap2, call variants with Longshot, and run Flair variants for isoform quantification.
+A subworkflow to call variants with Longshot and run Flair variants for isoform-level variant calling, supporting reuse of a pre-computed genome BAM.
 
 ## Introduction
 
 This subworkflow implements the pipeline logic corresponding to:
-1. Align reads to reference genome using `minimap2`.
-2. Call SNVs using `longshot`.
-3. Create a manifest file linking BAM and VCF.
-4. Call variants/isoforms using `flair variants`.
+1. (Optional) Align reads to reference genome using `minimap2` — only when no pre-computed genome BAM is provided.
+2. Align reads to the transcriptome (isoforms fasta) using `minimap2`.
+3. Call SNVs using `longshot` on the genome BAM.
+4. Create a manifest file linking the transcriptome BAM and VCF.
+5. Call variants/isoforms using `flair variants`.
 
 ## Usage
 
 ```groovy
-include { FLAIR_LONGSHOT } from './subworkflows/minimap2_longshot_flair/main'
+include { MINIMAP2_LONGSHOT_FLAIR } from '../subworkflows/local/minimap2_longshot_flair/main'
 
 workflow {
     // Define inputs
-    ch_reads = ...         // [ [meta], reads ]
-    ch_genome = ...        // [ [meta], fasta, fai ]
-    ch_quant_bam = ...     // [ [meta], bam ] (for quantification/manifest)
-    ch_isoforms_fa = ...   // [ [meta], fasta ]
-    ch_isoforms_bed = ...  // [ [meta], bed ]
-    ch_gtf = ...           // [ gtf ]
+    ch_reads = ...              // [ [meta], reads ]
+    ch_genome = ...             // [ [meta], fasta, fai ]
+    ch_isoforms_fa = ...        // [ [meta], fasta ]
+    ch_isoforms_bed = ...       // [ [meta], bed ]
+    ch_gtf = ...                // [ gtf ]
+    ch_genome_bam = ...         // [ [meta], bam, bai ] or Channel.empty()
 
-    FLAIR_LONGSHOT (
+    MINIMAP2_LONGSHOT_FLAIR (
         ch_reads,
         ch_genome,
-        ch_quant_bam,
         ch_isoforms_fa,
         ch_isoforms_bed,
-        ch_gtf
+        ch_gtf,
+        ch_genome_bam
     )
 }
 ```
@@ -39,10 +40,15 @@ workflow {
 
 * `ch_reads`: Channel containing read files.
 * `ch_genome`: Channel containing reference genome and index.
-* `ch_quant_bam`: Channel containing BAM files for quantification (usually same as aligned or separate).
 * `ch_isoforms_fa`: Channel containing isoforms FASTA.
 * `ch_isoforms_bed`: Channel containing isoforms BED.
 * `ch_gtf`: Channel containing GTF annotation.
+* `ch_genome_bam`: **Optional** channel containing a pre-computed genome-aligned BAM (with index). Pass `Channel.empty()` to run `minimap2` internally.
+
+## BAM reuse behaviour
+
+* If `ch_genome_bam` is not empty, the provided BAM is reused directly for `longshot` (no minimap2 genome alignment is performed).
+* If `ch_genome_bam` is `Channel.empty()`, reads are aligned to the genome with `minimap2` inside this subworkflow.
 
 ## Outputs
 

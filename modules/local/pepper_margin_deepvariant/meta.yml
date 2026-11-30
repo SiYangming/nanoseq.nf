@@ -1,0 +1,58 @@
+name: pepper_margin_deepvariant
+description: Variant calling with Pepper Margin DeepVariant
+keywords:
+  - variant calling
+  - nanopore
+  - deepvariant
+tools:
+  - pepper_margin_deepvariant:
+      description: PEPPER-Margin-DeepVariant is a haplotype-aware variant calling pipeline for long reads
+      homepage: https://github.com/kishwarshafin/pepper
+      documentation: https://github.com/kishwarshafin/pepper
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information (e.g. [ id:'test' ])
+    - sizes:
+        type: file
+        description: Chromosome sizes file
+        pattern: "*.{sizes}"
+    - is_transcripts:
+        type: boolean
+        description: Whether the reference is a transcriptome
+    - input:
+        type: file
+        description: Sorted BAM file
+        pattern: "*.{bam}"
+    - index:
+        type: file
+        description: BAM index file
+        pattern: "*.{bai,csi}"
+  - - fasta:
+        type: file
+        description: Reference FASTA file
+        pattern: "*.{fasta,fa}"
+  - - fai:
+        type: file
+        description: FASTA index file
+        pattern: "*.{fai}"
+output:
+  - vcf:
+      - meta:
+          type: map
+      - "*vcf.gz":
+          type: file
+          description: Variant calls in VCF format
+  - tbi:
+      - meta:
+          type: map
+      - "*vcf.gz.tbi":
+          type: file
+          description: Tabix index for the VCF
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

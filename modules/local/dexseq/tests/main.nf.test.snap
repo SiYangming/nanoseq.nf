@@ -1,0 +1,25 @@
+{
+    "dexseq - counts": {
+        "content": [
+            {
+                "0": [
+                    "dexseq.results.txt:md5,50f43ab2c49a0c6193d1120fdb825461"
+                ],
+                "1": [
+                    "versions.yml:md5,8d59bee8838e4185d2b94173c157a693"
+                ],
+                "dexseq_txt": [
+                    "dexseq.results.txt:md5,50f43ab2c49a0c6193d1120fdb825461"
+                ],
+                "versions": [
+                    "versions.yml:md5,8d59bee8838e4185d2b94173c157a693"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T21:53:05.948271",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

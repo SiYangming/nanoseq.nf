@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: qcfastq_nanoplot_fastqc
+description: Run quality control (NanoPlot and FastQC) on input reads
+keywords:
+  - qc
+  - nanoplot
+  - fastqc
+  - fastq
+components:
+  - nanoplot
+  - fastqc
+input:
+  - ch_input_1:
+      description: |
+        ch_fastq: [ meta, fastq ]
+  - ch_input_2:
+      description: |
+        skip_nanoplot: val
+  - ch_input_3:
+      description: |
+        skip_fastqc: val
+output:
+  - nanoplot_png:
+      description: |
+        plots
+  - nanoplot_html:
+      description: |
+        report
+  - nanoplot_txt:
+      description: |
+        statistics
+  - nanoplot_log:
+      description: |
+        log
+  - nanoplot_version:
+      description: |
+        software versions
+  - fastqc_zip:
+      description: |
+        fastqc results
+  - fastqc_html:
+      description: |
+        fastqc report
+  - fastqc_version:
+      description: |
+        software versions
+  - fastqc_multiqc:
+      description: |
+        fastqc files for MultiQC
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

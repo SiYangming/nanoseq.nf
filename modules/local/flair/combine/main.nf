@@ -13,7 +13,7 @@ process FLAIR_COMBINE {
     output:
     tuple val(meta), path("*.bed"), emit: bed
     tuple val(meta), path("*.fa") , emit: fasta, optional: true
-    path "versions.yml"           , emit: versions
+    tuple val("${task.process}"), val('flair'), eval("flair --version | sed 's/flair //'"), topic: versions, emit: versions_flair
 
     when:
     task.ext.when == null || task.ext.when
@@ -26,10 +26,5 @@ process FLAIR_COMBINE {
         -m $manifest \\
         -o ${prefix}.combined.bed \\
         $args
-
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        flair: \$(flair --version | sed 's/flair //')
-    END_VERSIONS
     """
 }

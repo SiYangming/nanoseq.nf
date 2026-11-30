@@ -12,7 +12,7 @@
                     ]
                 ],
                 "1": [
-                    "versions.yml:md5,6712a2f8469fc154593d3fcbcb355138"
+                    "versions.yml:md5,efc942e0ed56f8fe6d84c98862d25dad"
                 ],
                 "fasta": [
                     [
@@ -24,14 +24,14 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,6712a2f8469fc154593d3fcbcb355138"
+                    "versions.yml:md5,efc942e0ed56f8fe6d84c98862d25dad"
                 ]
             }
         ],
+        "timestamp": "2026-08-20T21:32:59.253915",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T23:14:32.358358"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

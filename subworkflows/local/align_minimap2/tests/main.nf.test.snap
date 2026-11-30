@@ -1,0 +1,71 @@
+{
+    "align_minimap2 - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "chr22_23800000-23980000",
+                            "is_transcripts": false,
+                            "bed": [
+                                
+                            ]
+                        },
+                        "chr22_23800000-23980000.mmi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,50a8fb34468ecbe4645486d240169934",
+                    "versions.yml:md5,6ee5daf91eba8cfa5924d096fef71c6e"
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            
+                        ],
+                        false,
+                        "test.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test.bam.bai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "ch_align_bam": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            
+                        ],
+                        false,
+                        "test.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test.bam.bai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "ch_index": [
+                    [
+                        {
+                            "id": "chr22_23800000-23980000",
+                            "is_transcripts": false,
+                            "bed": [
+                                
+                            ]
+                        },
+                        "chr22_23800000-23980000.mmi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "minimap2_version": [
+                    "versions.yml:md5,50a8fb34468ecbe4645486d240169934",
+                    "versions.yml:md5,6ee5daf91eba8cfa5924d096fef71c6e"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-23T10:38:22.828415",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

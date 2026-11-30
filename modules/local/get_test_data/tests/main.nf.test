@@ -1,0 +1,31 @@
+nextflow_process {
+
+    name "Test Process GET_TEST_DATA"
+    script "../main.nf"
+    process "GET_TEST_DATA"
+
+    tag "modules"
+    tag "modules_nanoseq"
+    tag "get_test_data"
+
+    test("get_test_data - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

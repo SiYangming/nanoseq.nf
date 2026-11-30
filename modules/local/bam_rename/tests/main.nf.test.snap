@@ -1,0 +1,35 @@
+{
+    "bam_rename - bam": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.bam:md5,c8469716864f863c1415470f07073b1a"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,555672fd2b8147e375a3859f982b4d94"
+                ],
+                "bam": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.bam:md5,c8469716864f863c1415470f07073b1a"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,555672fd2b8147e375a3859f982b4d94"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T21:30:11.511096",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -27,6 +27,45 @@ nextflow_workflow {
                 input[2] = Channel.of([ [ id:'test' ], isoforms_fa ])
                 input[3] = Channel.of([ [ id:'test' ], isoforms_bed ])
                 input[4] = Channel.of(gtf)
+                input[5] = Channel.empty() // no pre-computed genome BAM -> run minimap2 internally
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+
+    }
+
+    test("minimap2_longshot_flair - reuse genome bam") {
+
+        config "./nextflow.config"
+        
+        when {
+            workflow {
+                """
+                // Define inputs
+                def reads = file("\${projectDir}/modules/local/flair/testdata/basic.reads.4.fa", checkIfExists: true)
+                def genome = file("\${projectDir}/modules/local/flair/testdata/genome.fa", checkIfExists: true)
+                def genome_fai = file("\${projectDir}/modules/local/flair/testdata/genome.fa.fai", checkIfExists: true)
+                
+                def isoforms_fa = file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.fa", checkIfExists: true)
+                def isoforms_bed = file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.bed", checkIfExists: true)
+                def gtf = file("\${projectDir}/modules/local/flair/testdata/basic.annotation.gtf", checkIfExists: true)
+
+                def genome_bam = file("\${projectDir}/modules/local/flair/testdata/basic.reads.4.sorted_md.bam", checkIfExists: true)
+                def genome_bam_bai = file("\${projectDir}/modules/local/flair/testdata/basic.reads.4.sorted_md.bam.bai", checkIfExists: true)
+
+                input[0] = Channel.of([ [ id:'test' ], reads ])
+                input[1] = Channel.of([ [ id:'genome' ], genome, genome_fai ])
+                input[2] = Channel.of([ [ id:'test' ], isoforms_fa ])
+                input[3] = Channel.of([ [ id:'test' ], isoforms_bed ])
+                input[4] = Channel.of(gtf)
+                input[5] = Channel.of([ [ id:'test' ], genome_bam, genome_bam_bai ]) // reuse pre-computed BAM
                 """
             }
         }
@@ -62,6 +101,7 @@ nextflow_workflow {
                 input[2] = Channel.of([ [ id:'test' ], isoforms_fa ])
                 input[3] = Channel.of([ [ id:'test' ], isoforms_bed ])
                 input[4] = Channel.of(gtf)
+                input[5] = Channel.empty()
                 """
             }
         }

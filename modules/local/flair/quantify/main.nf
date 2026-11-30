@@ -8,9 +8,7 @@ process FLAIR_QUANTIFY {
         'quay.io/biocontainers/flair:3.0.1--pyhdfd78af_0' }"
 
     input:
-    tuple val(meta), path(manifest), path(reads)
-    tuple val(meta2), path(isoforms)
-    path isoform_bed
+    tuple val(meta), path(manifest), path(reads), path(isoforms), path(isoform_bed)
 
     output:
     tuple val(meta), path("${prefix}.counts.tsv")       , emit: counts

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: quantify_stringtie_featurecounts
+description: Assemble transcripts with StringTie and quantify gene/transcript counts with featureCounts
+keywords:
+  - stringtie
+  - featurecounts
+  - subread
+  - quantify
+  - counts
+components:
+  - stringtie/stringtie
+  - stringtie/merge
+  - subread/featurecounts
+input:
+  - ch_input_1:
+      description: |
+        ch_sample: [ meta, fastq ]
+  - ch_input_2:
+      description: |
+        ch_sortbam: [ meta, bam, bai ]
+output:
+  - ch_stringtie_gtf:
+      description: |
+        per-sample StringTie GTF
+  - ch_stringtie_merged_gtf:
+      description: |
+        merged StringTie GTF
+  - ch_gene_counts:
+      description: |
+        gene counts
+  - ch_transcript_counts:
+      description: |
+        transcript counts
+  - featurecounts_gene_multiqc:
+      description: |
+        gene summary for MultiQC
+  - featurecounts_transcript_multiqc:
+      description: |
+        transcript summary for MultiQC
+  - stringtie2_version:
+      description: |
+        software versions
+  - featurecounts_version:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

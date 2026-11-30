@@ -1,0 +1,6 @@
+name: pepper_margin_deepvariant
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies: []

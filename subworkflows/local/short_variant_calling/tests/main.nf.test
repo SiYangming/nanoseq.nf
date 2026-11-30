@@ -1,0 +1,43 @@
+nextflow_workflow {
+
+    name "Test Workflow SHORT_VARIANT_CALLING"
+    script "../main.nf"
+    workflow "SHORT_VARIANT_CALLING"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/short_variant_calling"
+    tag "medaka"
+    tag "tabix/bgzip"
+    tag "tabix/tabix"
+
+    test("short_variant_calling - medaka stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                variant_caller = 'medaka'
+            }
+            workflow {
+                """
+                def bam = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam", checkIfExists: true)
+                def bai = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam.bai", checkIfExists: true)
+                def sizes = file("\${projectDir}/modules/local/pepper_margin_deepvariant/tests/testdata/genome.sizes", checkIfExists: true)
+                def fasta = file("\${projectDir}/modules/local/longshot/testdata/genome.fa", checkIfExists: true)
+                input[0] = Channel.of([
+                    [ id:'test' ], sizes, false, bam, bai
+                ])
+                input[1] = Channel.of(fasta)
+                input[2] = Channel.of([])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out.ch_short_calls_vcf_tbi, workflow.out.ch_versions).match() }
+            )
+        }
+    }
+}

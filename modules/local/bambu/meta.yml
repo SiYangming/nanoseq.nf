@@ -1,0 +1,45 @@
+name: bambu
+description: Quantification and novel isoform detection with bambu
+keywords:
+  - transcript
+  - quantification
+  - isoform
+  - long-read
+tools:
+  - bambu:
+      description: R package for multi-sample transcript discovery and quantification for long read RNA-Seq
+      homepage: https://github.com/GoekeLab/bambu
+      documentation: https://bioconductor.org/packages/release/bioc/html/bambu.html
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - fasta:
+        type: file
+        description: Reference genome FASTA file
+        pattern: "*.{fasta,fa}"
+    - gtf:
+        type: file
+        description: Reference annotation GTF file
+        pattern: "*.{gtf}"
+  - - bams:
+        type: file
+        description: List of input BAM files
+        pattern: "*.{bam}"
+output:
+  - ch_gene_counts:
+      - counts_gene.txt:
+          type: file
+          description: Gene-level counts file
+  - ch_transcript_counts:
+      - counts_transcript.txt:
+          type: file
+          description: Transcript-level counts file
+  - extended_gtf:
+      - extended_annotations.gtf:
+          type: file
+          description: Extended annotations GTF file
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

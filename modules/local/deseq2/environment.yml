@@ -1,0 +1,8 @@
+name: deseq2
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - conda-forge::r-base=4.0.3
+  - bioconda::bioconductor-deseq2=1.28.0

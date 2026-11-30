@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: prepare_genome
+description: Prepare reference genome (chromosome sizes, GTF to BED conversion, fasta index)
+keywords:
+  - reference
+  - genome
+  - faidx
+  - chrom_sizes
+  - gtf
+  - bed
+components:
+  - local/get_chrom_sizes
+  - local/gtf2bed
+  - samtools/faidx
+input:
+  - ch_input_1:
+      description: |
+        ch_fastq: [ sample, barcode, fasta, gtf, is_transcripts, annotation_str ]
+output:
+  - ch_fasta:
+      description: |
+        [ meta, fasta ]
+  - ch_fai:
+      description: |
+        [ meta, fai ]
+  - ch_fasta_index:
+      description: |
+        [ fasta, sizes, gtf, bed, is_transcripts, annotation_str ]
+  - ch_gtf_bed:
+      description: |
+        [ bed, annotation_str ]
+  - samtools_version:
+      description: |
+        software versions
+  - gtf2bed_version:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

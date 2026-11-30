@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: bedtools_ucsc_bigbed
+description: Convert aligned BAM to BigBed using bedtools and UCSC tools
+keywords:
+  - bedtools
+  - bamtobed
+  - sort
+  - ucsc
+  - bedtobigbed
+  - bigbed
+components:
+  - bedtools/bamtobed
+  - bedtools/sort
+  - ucsc/bedtobigbed
+input:
+  - ch_input_1:
+      description: |
+        ch_sortbam: [ meta, sizes, is_transcripts, bam, bai ]
+output:
+  - bedtools_version:
+      description: |
+        software versions
+  - ch_bigbed:
+      description: |
+        bigBed file
+  - bed12tobigbed_version:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

@@ -1,0 +1,36 @@
+nextflow_workflow {
+
+    name "Test Workflow QCFASTQ_NANOPLOT_FASTQC"
+    script "../main.nf"
+    workflow "QCFASTQ_NANOPLOT_FASTQC"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/qcfastq_nanoplot_fastqc"
+    tag "nanoplot"
+    tag "fastqc"
+
+    test("qcfastq_nanoplot_fastqc - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = Channel.of([
+                    [ id:'test', single_end:true ],
+                    file("\${projectDir}/testdatasets/fastq/demultiplexed/quantification/stringtie/K562_directcDNA_replicate1.fastq.gz", checkIfExists: true)
+                ])
+                input[1] = false
+                input[2] = false
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

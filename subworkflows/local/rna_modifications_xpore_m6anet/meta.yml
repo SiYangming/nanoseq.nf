@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: rna_modifications_xpore_m6anet
+description: Detect RNA modifications (nanopolish, xpore, m6anet)
+keywords:
+  - nanopolish
+  - xpore
+  - m6anet
+  - rna-modification
+components:
+  - local/nanopolish/index_eventalign
+  - local/xpore/dataprep
+  - local/xpore/diffmod
+  - local/m6anet/dataprep
+  - local/m6anet/inference
+input:
+  - ch_input_1:
+      description: |
+        ch_sample: [ meta, fastq ]
+  - ch_input_2:
+      description: |
+        ch_nanopolish_sortbam: [ meta, bam, bai ]
+output:
+  - ch_nanopolish_outputs:
+      description: |
+        nanopolish outputs
+  - nanopolish_version:
+      description: |
+        software versions
+  - ch_xpore_dataprep_dirs:
+      description: |
+        xpore dataprep dirs
+  - xpore_version:
+      description: |
+        software versions
+  - m6anet_version:
+      description: |
+        software versions
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

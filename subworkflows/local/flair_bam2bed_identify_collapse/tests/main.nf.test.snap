@@ -1,0 +1,188 @@
+{
+    "flair_backend - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:BEDTOOLS_BAMTOBED",
+                        "bedtools",
+                        "2.31.1"
+                    ],
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:FLAIR_COLLAPSE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:FLAIR_IDENTIFYGENEISOFORM",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ],
+                "isoforms_bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "isoforms_fa": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "isoforms_gtf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:BEDTOOLS_BAMTOBED",
+                        "bedtools",
+                        "2.31.1"
+                    ],
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:FLAIR_COLLAPSE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:FLAIR_IDENTIFYGENEISOFORM",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T17:32:06.350709",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "flair_backend - genome bam to isoforms": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,63de31992165b58c86338e97adbeb463"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,91b6b6dfd8421c400466bdb2c0416397"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,e5471b819f8f9a0f3b209d3d343a75bf"
+                    ]
+                ],
+                "3": [
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:BEDTOOLS_BAMTOBED",
+                        "bedtools",
+                        "2.31.1"
+                    ],
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:FLAIR_COLLAPSE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:FLAIR_IDENTIFYGENEISOFORM",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ],
+                "isoforms_bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,63de31992165b58c86338e97adbeb463"
+                    ]
+                ],
+                "isoforms_fa": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,e5471b819f8f9a0f3b209d3d343a75bf"
+                    ]
+                ],
+                "isoforms_gtf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,91b6b6dfd8421c400466bdb2c0416397"
+                    ]
+                ],
+                "versions": [
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:BEDTOOLS_BAMTOBED",
+                        "bedtools",
+                        "2.31.1"
+                    ],
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:FLAIR_COLLAPSE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "FLAIR_BAM2BED_IDENTIFY_COLLAPSE:FLAIR_IDENTIFYGENEISOFORM",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T17:31:32.661819",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

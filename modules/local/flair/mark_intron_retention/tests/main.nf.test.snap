@@ -17,11 +17,11 @@
                             "id": "test",
                             "single_end": false
                         },
-                        "test_introns.txt:md5,0ef2cf4619fc2f1ff5fbf88e1229ccbe"
+                        "test_introns.txt:md5,3907fda8651b9ed3f0f00758d6127409"
                     ]
                 ],
                 "2": [
-                    "versions.yml:md5,3054b3a5f038ae2ecae5488599bb9512"
+                    "versions.yml:md5,230aad4ce49917c17bd2918d63a63352"
                 ],
                 "introns_txt": [
                     [
@@ -29,7 +29,7 @@
                             "id": "test",
                             "single_end": false
                         },
-                        "test_introns.txt:md5,0ef2cf4619fc2f1ff5fbf88e1229ccbe"
+                        "test_introns.txt:md5,3907fda8651b9ed3f0f00758d6127409"
                     ]
                 ],
                 "isoforms_bed": [
@@ -42,37 +42,14 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,3054b3a5f038ae2ecae5488599bb9512"
+                    "versions.yml:md5,230aad4ce49917c17bd2918d63a63352"
                 ]
             }
         ],
+        "timestamp": "2026-08-21T11:36:41.200677",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T18:47:18.645259"
-    },
-    "test_mark_intron_retention": {
-        "content": [
-            {
-                "0": [
-                    
-                ],
-                "1": [
-                    
-                ],
-                "psl": [
-                    
-                ],
-                "versions_flair": [
-                    
-                ]
-            }
-        ],
-        "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-27T15:50:54.139578"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

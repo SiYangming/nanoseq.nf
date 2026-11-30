@@ -1,0 +1,7 @@
+name: get_jaffal_ref
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - conda-forge::sed=4.7

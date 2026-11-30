@@ -1,0 +1,48 @@
+name: medaka
+description: Variant calling with medaka_variant on nanopore reads
+keywords:
+  - variant calling
+  - nanopore
+  - medaka
+tools:
+  - medaka:
+      description: Neural network sequence error correction and variant calling
+      homepage: https://github.com/nanoporetech/medaka
+      documentation: https://nanoporetech.github.io/medaka/index.html
+      licence: ["MPL-2.0"]
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information (e.g. [ id:'test' ])
+    - sizes:
+        type: file
+        description: Chromosome sizes file
+        pattern: "*.{sizes}"
+    - is_transcripts:
+        type: boolean
+        description: Whether the reference is a transcriptome
+    - input:
+        type: file
+        description: Sorted BAM file
+        pattern: "*.{bam}"
+    - index:
+        type: file
+        description: BAM index file
+        pattern: "*.{bai,csi}"
+  - - fasta:
+        type: file
+        description: Reference FASTA file
+        pattern: "*.{fasta,fa}"
+output:
+  - vcf:
+      - meta:
+          type: map
+      - "*.vcf":
+          type: file
+          description: Variant calls in VCF format
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

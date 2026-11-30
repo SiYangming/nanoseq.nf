@@ -1,0 +1,5 @@
+group,replicate,barcode,input_file,fasta,gtf
+MCF7,1,,./testdatasets/fastq/demultiplexed/quantification/stringtie/MCF7_directcDNA_replicate1.fastq.gz,./testdatasets/reference/chr22_23800000-23980000.fa,./testdatasets/reference/chr22_23800000-23980000.gtf
+MCF7,2,,./testdatasets/fastq/demultiplexed/quantification/stringtie/MCF7_directcDNA_replicate3.fastq.gz,./testdatasets/reference/chr22_23800000-23980000.fa,./testdatasets/reference/chr22_23800000-23980000.gtf
+K562,1,,./testdatasets/fastq/demultiplexed/quantification/stringtie/K562_directcDNA_replicate1.fastq.gz,./testdatasets/reference/chr22_23800000-23980000.fa,./testdatasets/reference/chr22_23800000-23980000.gtf
+K562,2,,./testdatasets/fastq/demultiplexed/quantification/stringtie/K562_directcDNA_replicate4.fastq.gz,./testdatasets/reference/chr22_23800000-23980000.fa,./testdatasets/reference/chr22_23800000-23980000.gtf

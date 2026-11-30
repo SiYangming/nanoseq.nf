@@ -1,0 +1,29 @@
+nextflow_workflow {
+
+    name "Test Workflow INPUT_CHECK"
+    script "../main.nf"
+    workflow "INPUT_CHECK"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/input_check"
+    tag "samplesheet_check"
+
+    test("input_check - csv") {
+
+        when {
+            workflow {
+                """
+                input[0] = file("\${projectDir}/subworkflows/local/input_check/tests/testdata/samplesheet_local.csv", checkIfExists: true)
+                input[1] = ''
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

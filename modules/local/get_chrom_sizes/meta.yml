@@ -1,0 +1,32 @@
+name: get_chrom_sizes
+description: Generate a chromosome sizes file from a FASTA with samtools faidx
+keywords:
+  - chromosomes
+  - sizes
+  - fasta
+  - samtools
+tools:
+  - samtools:
+      description: Tools for manipulating alignments in the SAM/BAM format
+      homepage: https://github.com/samtools/samtools
+      documentation: https://www.htslib.org/doc/samtools.html
+      licence: ["MIT"]
+input:
+  - - fasta:
+        type: file
+        description: Reference genome FASTA file
+        pattern: "*.{fasta,fa}"
+    - name:
+        type: string
+        description: Annotation string used as a key
+output:
+  - sizes:
+      - "*.sizes":
+          type: file
+          description: Chromosome sizes file
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

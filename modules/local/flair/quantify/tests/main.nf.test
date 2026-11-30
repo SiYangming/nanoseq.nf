@@ -34,10 +34,9 @@ nextflow_process {
                 
                 input[0] = [ [ id:'test' ], // meta
                              manifest,
-                             [reads1, reads2, reads3, reads4, reads5, reads6] ]
-                input[1] = [ [ id:'genome' ], // meta
-                             file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.fa", checkIfExists: true) ]
-                input[2] = file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.bed", checkIfExists: true)
+                             [reads1, reads2, reads3, reads4, reads5, reads6],
+                             file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.fa", checkIfExists: true),
+                             file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.bed", checkIfExists: true) ]
                 """
             }
         }
@@ -75,10 +74,9 @@ nextflow_process {
 
                 input[0] = [ [ id:'test' ], // meta
                              manifest,
-                             [reads1, reads2, reads3, reads4, reads5, reads6] ]
-                input[1] = [ [ id:'genome' ], // meta
-                             file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.fa", checkIfExists: true) ]
-                input[2] = file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.bed", checkIfExists: true)
+                             [reads1, reads2, reads3, reads4, reads5, reads6],
+                             file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.fa", checkIfExists: true),
+                             file("\${projectDir}/modules/local/flair/testdata/test-collapse-annot.isoforms.bed", checkIfExists: true) ]
                 """
             }
         }

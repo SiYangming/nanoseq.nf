@@ -1,0 +1,7 @@
+name: jaffal
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - bioconda::jaffa=2.3.0

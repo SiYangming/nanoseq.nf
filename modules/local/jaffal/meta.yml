@@ -1,0 +1,38 @@
+name: jaffal
+description: Fusion gene detection with JAFFAL
+keywords:
+  - fusion
+  - rna-seq
+  - long-read
+tools:
+  - jaffa:
+      description: JAFFAL - long read fusion detection
+      homepage: https://github.com/Oshlack/JAFFA
+      documentation: https://github.com/Oshlack/JAFFA/wiki
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information (e.g. [ id:'test' ])
+    - fastq:
+        type: file
+        description: Input FASTQ file
+        pattern: "*.{fastq.gz,fastq}"
+  - - jaffal_ref_dir:
+        type: directory
+        description: Directory containing the JAFFAL reference database
+output:
+  - jaffal_fastq:
+      - "*.fasta":
+          type: file
+          description: Fusion-supporting reads
+  - jaffal_results:
+      - "*.csv":
+          type: file
+          description: JAFFAL fusion results
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

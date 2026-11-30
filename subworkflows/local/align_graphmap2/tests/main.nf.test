@@ -1,0 +1,40 @@
+nextflow_workflow {
+
+    name "Test Workflow ALIGN_GRAPHMAP2"
+    script "../main.nf"
+    workflow "ALIGN_GRAPHMAP2"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/align_graphmap2"
+    tag "graphmap2"
+    tag "graphmap2/index"
+    tag "graphmap2/align"
+
+    test("align_graphmap2 - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def fasta = file("\${projectDir}/testdatasets/reference/chr22_23800000-23980000.fa", checkIfExists: true)
+                def gtf = file("\${projectDir}/testdatasets/reference/chr22_23800000-23980000.gtf", checkIfExists: true)
+                def fastq = file("\${projectDir}/testdatasets/fastq/demultiplexed/quantification/stringtie/K562_directcDNA_replicate1.fastq.gz", checkIfExists: true)
+                input[0] = Channel.of([
+                    fasta, [], gtf, [], false, 'fa;gtf'
+                ])
+                input[1] = Channel.of([
+                    [ id:'test' ], fastq, fasta, gtf, false, 'fa;gtf'
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

@@ -1,0 +1,113 @@
+{
+    "test_bam_stats_samtools - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.stats:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.flagstat:md5,3c982404091ce4c049e3bfa20b0744dd"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.idxstats:md5,5fe64ecc79303fbdff39e6a2ae5ca750"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,247a4d28c9a1bb142275e4c5825730fd",
+                    "versions.yml:md5,8d7f1e2dbb34f03348454612bdf16863",
+                    "versions.yml:md5,da707f5b6bae975596a56dad1491aac6"
+                ],
+                "flagstat": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.flagstat:md5,3c982404091ce4c049e3bfa20b0744dd"
+                    ]
+                ],
+                "idxstats": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.idxstats:md5,5fe64ecc79303fbdff39e6a2ae5ca750"
+                    ]
+                ],
+                "stats": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.stats:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,247a4d28c9a1bb142275e4c5825730fd",
+                    "versions.yml:md5,8d7f1e2dbb34f03348454612bdf16863",
+                    "versions.yml:md5,da707f5b6bae975596a56dad1491aac6"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T23:51:20.420629",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "test_bam_stats_samtools": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test",
+                        "single_end": true
+                    },
+                    "test.flagstat:md5,3c982404091ce4c049e3bfa20b0744dd"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test",
+                        "single_end": true
+                    },
+                    "test.idxstats:md5,5fe64ecc79303fbdff39e6a2ae5ca750"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test",
+                        "single_end": true
+                    },
+                    "test.stats:md5,99dd7a86ae0849e95e5466ccdd149401"
+                ]
+            ]
+        ],
+        "timestamp": "2026-08-21T23:51:01.381098",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -1,0 +1,43 @@
+nextflow_workflow {
+
+    name "Test Workflow RNA_MODIFICATION_XPORE_M6ANET"
+    script "../main.nf"
+    workflow "RNA_MODIFICATION_XPORE_M6ANET"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/rna_modifications_xpore_m6anet"
+    tag "nanopolish"
+    tag "xpore"
+    tag "m6anet"
+
+    test("rna_modifications_xpore_m6anet - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def genome = file("\${projectDir}/testdatasets/reference/modification_transcriptome_subset.fa", checkIfExists: true)
+                def gtf = file("\${projectDir}/testdatasets/reference/modification_transcriptome_subset.gtf", checkIfExists: true)
+                def fast5 = file("\${projectDir}/testdatasets/modification_fast5_fastq/HEK293T-WT-rep1/fast5", checkIfExists: true)
+                def fastq = file("\${projectDir}/testdatasets/modification_fast5_fastq/HEK293T-WT-rep1/fastq/HEK293T-WT-rep1.fastq.gz", checkIfExists: true)
+                def bam = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam", checkIfExists: true)
+                def bai = file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam.bai", checkIfExists: true)
+                input[0] = Channel.of([
+                    [ id:'test' ], '', genome, gtf, false, 'fa;gtf', fastq, fast5
+                ])
+                input[1] = Channel.of([
+                    [ id:'test' ], bam, bai
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

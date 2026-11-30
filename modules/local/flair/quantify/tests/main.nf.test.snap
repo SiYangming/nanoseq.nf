@@ -1,108 +1,4 @@
 {
-    "sarscov2 - nanopore - stub": {
-        "content": [
-            {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test.counts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "sample.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    [
-                        "FLAIR_QUANTIFY",
-                        "flair",
-                        "FLAIR 3.0.1"
-                    ]
-                ],
-                "bam": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "sample.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "counts": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test.counts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "versions_flair": [
-                    [
-                        "FLAIR_QUANTIFY",
-                        "flair",
-                        "FLAIR 3.0.1"
-                    ]
-                ]
-            }
-        ],
-        "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.2"
-        },
-        "timestamp": "2026-01-23T09:40:51.00148"
-    },
-    "sarscov2 - nanopore": {
-        "content": [
-            {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test.counts.tsv:md5,bc44032c01ff97e11182d05ec0a2e312"
-                    ]
-                ],
-                "1": [
-                    
-                ],
-                "2": [
-                    [
-                        "FLAIR_QUANTIFY",
-                        "flair",
-                        "FLAIR 3.0.1"
-                    ]
-                ],
-                "bam": [
-                    
-                ],
-                "counts": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test.counts.tsv:md5,bc44032c01ff97e11182d05ec0a2e312"
-                    ]
-                ],
-                "versions_flair": [
-                    [
-                        "FLAIR_QUANTIFY",
-                        "flair",
-                        "FLAIR 3.0.1"
-                    ]
-                ]
-            }
-        ],
-        "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.2"
-        },
-        "timestamp": "2026-01-25T15:17:37.090306"
-    },
     "test-quantify": {
         "content": [
             {
@@ -144,7 +40,7 @@
                     [
                         "FLAIR_QUANTIFY",
                         "flair",
-                        "FLAIR 3.0.0"
+                        "FLAIR 3.0.1"
                     ]
                 ],
                 "bam": [
@@ -185,16 +81,16 @@
                     [
                         "FLAIR_QUANTIFY",
                         "flair",
-                        "FLAIR 3.0.0"
+                        "FLAIR 3.0.1"
                     ]
                 ]
             }
         ],
+        "timestamp": "2026-08-21T10:04:31.096433",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T22:21:58.440937"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     },
     "test-quantify - stub": {
         "content": [
@@ -230,7 +126,7 @@
                     [
                         "FLAIR_QUANTIFY",
                         "flair",
-                        "FLAIR 3.0.0"
+                        "FLAIR 3.0.1"
                     ]
                 ],
                 "bam": [
@@ -264,15 +160,15 @@
                     [
                         "FLAIR_QUANTIFY",
                         "flair",
-                        "FLAIR 3.0.0"
+                        "FLAIR 3.0.1"
                     ]
                 ]
             }
         ],
+        "timestamp": "2026-08-21T10:04:37.398499",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T19:01:01.470091"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

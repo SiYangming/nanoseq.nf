@@ -1,0 +1,28 @@
+name: deseq2
+description: Differential gene expression analysis with DESeq2
+keywords:
+  - differential expression
+  - rna-seq
+  - deseq2
+tools:
+  - bioconductor-deseq2:
+      description: Differential gene expression analysis based on the negative binomial distribution
+      homepage: https://bioconductor.org/packages/release/bioc/html/DESeq2.html
+      documentation: https://bioconductor.org/packages/release/bioc/html/DESeq2.html
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - counts:
+        type: file
+        description: Gene-level counts file from featureCounts or bambu
+        pattern: "*.{txt,tsv}"
+output:
+  - deseq2_txt:
+      - "*.txt":
+          type: file
+          description: DESeq2 differential expression results
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

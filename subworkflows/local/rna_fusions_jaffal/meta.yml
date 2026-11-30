@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: rna_fusions_jaffal
+description: Detect RNA fusions with JAFFAL
+keywords:
+  - jaffal
+  - fusion
+  - rna
+components:
+  - local/get_jaffal_ref
+  - local/jaffal
+  - untar
+input:
+  - ch_input_1:
+      description: |
+        ch_sample_simple: [ meta, fastq ]
+  - ch_input_2:
+      description: |
+        jaffal_ref_dir: path to JAFFAL reference directory
+output:
+  - jaffal fusion calls:
+      description: |
+        jaffal fusion calls
+authors:
+  - "@nanoseq"
+maintainers:
+  - "@nanoseq"

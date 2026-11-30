@@ -12,7 +12,7 @@
                     ]
                 ],
                 "1": [
-                    "versions.yml:md5,8ba5481c027113a0faad82698324c67d"
+                    "versions.yml:md5,e19a907d0275ba9b83a22cd7b7af0d51"
                 ],
                 "bed": [
                     [
@@ -24,37 +24,14 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,8ba5481c027113a0faad82698324c67d"
+                    "versions.yml:md5,e19a907d0275ba9b83a22cd7b7af0d51"
                 ]
             }
         ],
+        "timestamp": "2026-08-21T11:36:55.728862",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T18:46:54.796762"
-    },
-    "test_predict_productivity": {
-        "content": [
-            {
-                "0": [
-                    
-                ],
-                "1": [
-                    
-                ],
-                "bed": [
-                    
-                ],
-                "versions_flair": [
-                    
-                ]
-            }
-        ],
-        "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-27T15:52:25.797992"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

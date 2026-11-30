@@ -1,0 +1,33 @@
+nextflow_workflow {
+
+    name "Test Workflow SAMTOOLS_SORT_INDEX"
+    script "../main.nf"
+    workflow "SAMTOOLS_SORT_INDEX"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/samtools_sort_index"
+    tag "samtools"
+    tag "samtools/sort"
+    tag "samtools/index"
+
+    test("samtools_sort_index - bam") {
+
+        when {
+            workflow {
+                """
+                input[0] = Channel.of([
+                    [ id:'test', single_end:true ],
+                    file("\${projectDir}/modules/local/longshot/testdata/pacbio_reads_30x.bam", checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

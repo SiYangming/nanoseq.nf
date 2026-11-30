@@ -1,0 +1,37 @@
+nextflow_workflow {
+
+    name "Test Workflow PREPARE_GENOME"
+    script "../main.nf"
+    workflow "PREPARE_GENOME"
+    tag "subworkflows"
+    tag "subworkflows_nanoseq"
+    tag "subworkflows/prepare_genome"
+    tag "get_chrom_sizes"
+    tag "gtf2bed"
+    tag "samtools/faidx"
+
+    test("prepare_genome - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def fasta = file("\${projectDir}/testdatasets/reference/chr22_23800000-23980000.fa", checkIfExists: true)
+                def gtf = file("\${projectDir}/testdatasets/reference/chr22_23800000-23980000.gtf", checkIfExists: true)
+                // ch_fastq real shape: [ meta, fastq, fasta, barcode, is_transcripts, annotation_str ]
+                input[0] = Channel.of([
+                    [ id:'test' ], '', fasta, '', false, 'fa;gtf'
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

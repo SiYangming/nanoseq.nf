@@ -1,0 +1,30 @@
+name: gtf2bed
+description: Convert a GTF annotation file to BED12 format
+keywords:
+  - gtf
+  - bed
+  - annotation
+tools:
+  - perl:
+      description: Programming language used by the bundled gtf2bed script
+      homepage: https://www.perl.org/
+      licence: ["GPL-1.0-or-later OR Artistic-1.0-Perl"]
+input:
+  - - gtf:
+        type: file
+        description: Reference annotation GTF file
+        pattern: "*.{gtf}"
+    - name:
+        type: string
+        description: Annotation string used as a key
+output:
+  - gtf_bed:
+      - "*.bed":
+          type: file
+          description: BED12 file converted from the GTF
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

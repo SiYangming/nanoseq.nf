@@ -1,0 +1,33 @@
+nextflow_process {
+
+    name "Test Process GET_NANOLYSE_FASTA"
+    script "../main.nf"
+    process "GET_NANOLYSE_FASTA"
+
+    tag "modules"
+    tag "modules_nanoseq"
+    tag "get_nanolyse_fasta"
+
+    test("get_nanolyse_fasta - stub") {
+
+        options "-stub"
+
+        config "./nextflow.config"
+
+        when {
+            process {
+                """
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out.versions).match() }
+            )
+        }
+
+    }
+
+}

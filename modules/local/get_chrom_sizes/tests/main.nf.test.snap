@@ -1,0 +1,31 @@
+{
+    "get_chrom_sizes - fasta": {
+        "content": [
+            {
+                "0": [
+                    [
+                        "chr22_23800000-23980000.fa.sizes:md5,1cec12b6f7af1bac777df5e821b60fc4",
+                        "chr22_23800000-23980000.fa;chr22_23800000-23980000.gtf"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,8d33c673782df6cb7a63864c9ece3d3d"
+                ],
+                "sizes": [
+                    [
+                        "chr22_23800000-23980000.fa.sizes:md5,1cec12b6f7af1bac777df5e821b60fc4",
+                        "chr22_23800000-23980000.fa;chr22_23800000-23980000.gtf"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,8d33c673782df6cb7a63864c9ece3d3d"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T21:30:30.514105",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

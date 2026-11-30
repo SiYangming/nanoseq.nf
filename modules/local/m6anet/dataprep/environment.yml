@@ -1,0 +1,6 @@
+name: m6anet_dataprep
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies: []

@@ -2,13 +2,13 @@
     "plotisoformusage - bed, counts, gene": {
         "content": [
             [
-                "versions.yml:md5,ce68f32dd26f7ce7b389d8c102224fb8"
+                "versions.yml:md5,61dbd44baaef35634522b8c82da6c2b7"
             ]
         ],
+        "timestamp": "2026-08-21T11:36:48.895068",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-01-31T18:31:10.37172"
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
     }
 }

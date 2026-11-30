@@ -1,0 +1,49 @@
+{
+    "get_test_data - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ],
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "1": [
+                    [
+                        ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,05dbdb014dd99f6c5d90eb386de41543"
+                ],
+                "ch_input_dir_path": [
+                    [
+                        ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "ch_input_fast5s_path": [
+                    [
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ],
+                        [
+                            ".stub:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,05dbdb014dd99f6c5d90eb386de41543"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-21T22:09:24.817826",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

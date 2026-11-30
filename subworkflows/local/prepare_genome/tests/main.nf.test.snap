@@ -1,0 +1,83 @@
+{
+    "prepare_genome - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chr22_23800000-23980000.fa:md5,7a08fe5827efcb3a303d6a47926e20bf"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chr22_23800000-23980000.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        "chr22_23800000-23980000.fa:md5,7a08fe5827efcb3a303d6a47926e20bf",
+                        "chr22_23800000-23980000.fa.sizes:md5,1cec12b6f7af1bac777df5e821b60fc4",
+                        "",
+                        null,
+                        false,
+                        "fa;gtf"
+                    ]
+                ],
+                "3": [
+                    
+                ],
+                "4": [
+                    "versions.yml:md5,0aa4c998faac1cdc4578b78eee43154d"
+                ],
+                "5": [
+                    
+                ],
+                "ch_fai": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chr22_23800000-23980000.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "ch_fasta": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chr22_23800000-23980000.fa:md5,7a08fe5827efcb3a303d6a47926e20bf"
+                    ]
+                ],
+                "ch_fasta_index": [
+                    [
+                        "chr22_23800000-23980000.fa:md5,7a08fe5827efcb3a303d6a47926e20bf",
+                        "chr22_23800000-23980000.fa.sizes:md5,1cec12b6f7af1bac777df5e821b60fc4",
+                        "",
+                        null,
+                        false,
+                        "fa;gtf"
+                    ]
+                ],
+                "ch_gtf_bed": [
+                    
+                ],
+                "gtf2bed_version": [
+                    
+                ],
+                "samtools_version": [
+                    "versions.yml:md5,0aa4c998faac1cdc4578b78eee43154d"
+                ]
+            }
+        ],
+        "timestamp": "2026-08-23T10:38:30.349516",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

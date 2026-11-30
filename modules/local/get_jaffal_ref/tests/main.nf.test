@@ -1,0 +1,33 @@
+nextflow_process {
+
+    name "Test Process GET_JAFFAL_REF"
+    script "../main.nf"
+    process "GET_JAFFAL_REF"
+
+    tag "modules"
+    tag "modules_nanoseq"
+    tag "get_jaffal_ref"
+
+    test("get_jaffal_ref - stub") {
+
+        options "-stub"
+
+        config "./nextflow.config"
+
+        when {
+            process {
+                """
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out.versions).match() }
+            )
+        }
+
+    }
+
+}

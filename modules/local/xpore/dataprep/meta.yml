@@ -1,0 +1,45 @@
+name: xpore
+description: Prepare eventalign data for xpore RNA modification analysis
+keywords:
+  - rna modification
+  - xpore
+  - dataprep
+tools:
+  - xpore:
+      description: Probabilistic model for detecting RNA modifications from nanopore direct RNA sequencing
+      homepage: https://github.com/GoekeLab/xpore
+      documentation: https://xpore.readthedocs.io/en/latest/
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information (e.g. [ id:'test' ])
+    - genome:
+        type: file
+        description: Reference FASTA file
+        pattern: "*.{fasta,fa}"
+    - gtf:
+        type: file
+        description: Reference annotation GTF file
+        pattern: "*.{gtf}"
+    - eventalign:
+        type: file
+        description: Eventalign file from nanopolish
+        pattern: "*.{txt,eventalign}"
+    - nanopolish_summary:
+        type: file
+        description: Nanopolish summary file
+        pattern: "*summary.txt"
+output:
+  - dataprep_outputs:
+      - meta:
+          type: map
+      - "$meta.id":
+          type: directory
+          description: Directory with xpore dataprep outputs
+  - versions:
+      - versions.yml:
+          type: file
+          description: File containing software versions
+authors:
+  - "@nf-core/nanoseq"

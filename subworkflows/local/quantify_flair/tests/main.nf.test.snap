@@ -1,0 +1,159 @@
+{
+    "quantify_flair - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "combined"
+                        },
+                        "combined.combined.bed.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    [
+                        {
+                            "id": "combined"
+                        },
+                        "combined.combined.bed.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "5": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.counts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "6": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tpm.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "7": [
+                    [
+                        "QUANTIFY_FLAIR:FLAIR_COMBINE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "QUANTIFY_FLAIR:FLAIR_QUANTIFY",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "QUANTIFY_FLAIR:FLAIR_TRANSCRIPTOME",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ],
+                "combined_bed": [
+                    [
+                        {
+                            "id": "combined"
+                        },
+                        "combined.combined.bed.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "combined_fa": [
+                    [
+                        {
+                            "id": "combined"
+                        },
+                        "combined.combined.bed.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "isoforms_bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "isoforms_fa": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "isoforms_gtf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.isoforms.gtf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "transcript_counts": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.counts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "transcript_tpm": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tpm.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    [
+                        "QUANTIFY_FLAIR:FLAIR_COMBINE",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "QUANTIFY_FLAIR:FLAIR_QUANTIFY",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ],
+                    [
+                        "QUANTIFY_FLAIR:FLAIR_TRANSCRIPTOME",
+                        "flair",
+                        "FLAIR 3.0.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-08-22T00:19:26.580477",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}
